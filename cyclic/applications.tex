@@ -1,0 +1,108 @@
+\section{Threshold weights and optimal strategies}\label{sec:apps}
+
+\subsection{Threshold weights}
+
+A strict threshold gate on the sign cube is a map
+$x\mapsto\operatorname{sgn}(w^\top x-t)$ with no ties. Let $w(n)$
+maximize, over such gates, the least $\|w\|_\infty$ in an integral
+representation, with the threshold $t$ excluded from the norm.
+
+\begin{corollary}\label{cor:threshold}
+One has $\log w(n)=\Phi(n)+O(\Gamma(n)\log n)$, including when only
+odd gates are allowed. Also, for an absolute $K$ and $m+n$ large,
+\[
+     w(m+n)>w(m)w(n)\quad\text{if}\quad
+           \min(m,n)\ge K\Gamma(m+n).
+\]
+\end{corollary}
+
+\begin{proof}
+We recall the reduction of \cite[Section 3.3]{av}. For a sign matrix
+$A$ as in Theorem~\ref{thm:inv}, take a row $r$ of $A^{-1}$ containing
+a largest entry in absolute value. Choose $p_i=\pm1$ so that
+$r_i p_i=|r_i|$. Label the rows $a_i^\top$ of $A$ by $p_i$.
+A small perturbation of $A^{-1}p$ gives a homogeneous strict gate
+with these labels by avoiding finitely many hyperplanes. For any
+integral representation $(w,t)$, the labels at $\pm a_i$ force
+$p_i a_i^\top w>|t|$, hence $p_i a_i^\top w\ge1$. Consequently
+$\|w\|_\infty\ge rAw\ge\sum_i|r_i|$.
+
+For the upper bound take a strict gate $f$ and the inequalities
+$f(x)(w^\top x-t)\ge1$ at every vertex. They are feasible by scaling,
+and the normals span $\mathbb R^{n+1}$, so the polyhedron has a
+vertex. Solve using $n+1$ independent tight constraints with coefficient
+matrix $B$. Multiplying the solution by $|\det B|/2^n$ gives an
+integral representation since all Cramer numerators are sign
+determinants. The coordinates are at most $(n+1)^{(n+1)/2}2^{-n}$
+in absolute value.
+
+Finally put $s=\min(m,n)$ and $p=m+n$. The log of the ratio in
+the second assertion is at least
+$\tfrac12 s\log(p/s)-O(\Gamma(p)\log p)$ by the lower bound at
+$p$ and the preceding upper bound at $m,n$. On
+$[K\Gamma(p),p/2]$ the main term is concave and therefore minimized
+at an endpoint. The endpoint values are $(K/2+o(1))\Gamma(p)\log p$
+and $p/4$. Choosing $K$ large proves the assertion. The remaining
+range in the supermultiplicativity question of \cite[Section 4]{av}
+is left open.
+\end{proof}
+
+\subsection{Patience in matrix games}
+
+For a mixed strategy its patience is the reciprocal of its smallest
+positive probability. In a finite zero-sum matrix game take for each
+player the minimum patience over optimal strategies. Write
+$P_{\mathcal A}(n)$ for the largest possible smaller one of those
+two numbers over games of order $n$ with entries in $\mathcal A$.
+
+\begin{corollary}\label{cor:games}
+For binary and ternary games, respectively,
+\[
+     \log P_{01}(n)=\Phi(n)+O(\Gamma(n)\log n),\qquad
+     \log P_{[1]_\pm}(n)=\Psi_1(n)+O(\Gamma(n)\log n).
+\]
+\end{corollary}
+
+\begin{proof}
+Hansen et al.~\cite[Proposition 1]{hansen} give the upper bounds
+with error $O(\log n)$ for each player. As in their Proposition 19,
+take a nonsingular matrix $A$ and choose sign vectors $x,y$ maximizing
+$L=x^\top A^{-1}y$. This is at least the largest absolute entry of
+$A^{-1}$, since we can align $y$ with a row of $A^{-1}$, then $x$
+with $A^{-1}y$. Put $B=\operatorname{diag}(y)A\operatorname{diag}(x)$.
+Each row and column sum of $B^{-1}$ is nonnegative by single sign
+flips. Dividing those sums by $L$ gives equalizing strategies, hence
+$B$ has value $v=1/L$.
+
+Replace a single payoff $v$ in a smaller game by the block $B$.
+All other entries of the corresponding row and column are repeated
+unchanged across the block. A player can lift an optimal strategy
+by using an optimal strategy of $B$ within the block. Conversely,
+every optimum projects to an optimum in the smaller game by summing
+the probabilities in the block. Otherwise the opponent could lift
+a better response to this projection using an optimal strategy of $B$.
+
+For ternary $A$ take the smaller game $\operatorname{diag}(v,1)$.
+Its unique optimum for either player gives probability $v/(1+v)$
+to the second action. For sign $A$ use the symmetric matrix
+\[
+ A(v)=\begin{pmatrix}
+ v&-1&-1&-1&-1&1\\
+ -1&-1&-1&-1&1&1\\
+ -1&-1&-1&1&-1&1\\
+ -1&-1&1&1&1&-1\\
+ -1&1&-1&1&1&-1\\
+ 1&1&1&-1&-1&-1
+ \end{pmatrix}.
+\]
+For $p=(2,2v,2v,1+v,1+v,1+3v)^\top$,
+$A(v)p=-(1+v)\ones$ and $\det A(v)=-16(1+v)$, by direct calculation.
+Thus $p/(5+9v)$ is optimal for both players. It has full support,
+so every optimal strategy must equalize all opposing actions.
+Nonsingularity then gives uniqueness. The second action has
+probability $2v/(5+9v)$ in every optimum, even after the first entry
+has been replaced by $B$. The positive affine transformation sending
+$-1,1$ to $0,1$ preserves optimal strategies. Applying
+Theorem~\ref{thm:inv} to ternary $A$ of order $n-1$ or sign $A$
+of order $n-5$ proves the two lower bounds.
+\end{proof}

@@ -1,0 +1,45 @@
+length 2 orbits 4 checked 76 retained 76 supports 2:4
+length 3 orbits 6 checked 104 retained 104 supports 3:6
+length 4 orbits 38 checked 464 retained 464 supports 3:6 4:32
+length 5 orbits 154 checked 1911 retained 1753 supports 4:17 5:137
+length 6 orbits 973 checked 10820 retained 8594 supports 4:32 5:168 6:773
+length 7 orbits 4888 checked 50552 retained 32152 supports 4:8 5:154 6:1267 7:3459
+length 8 orbits 19813 checked 187741 retained 85524 supports 4:12 5:233 6:1700 7:7157 8:10711
+length 9 orbits 52053 checked 452921 retained 142499 supports 5:128 6:1711 7:10417 8:23326 9:16471
+length 10 orbits 87935 checked 699178 retained 165016 supports 4:4 5:188 6:2147 7:11793 8:32594 9:32599 10:8610
+length 11 orbits 102511 checked 764652 retained 151545 supports 5:83 6:1571 7:11683 8:35629 9:38555 10:13761 11:1229
+length 12 orbits 95561 checked 674600 retained 119059 supports 5:150 6:1848 7:11521 8:31634 9:35248 10:13488 11:1623 12:49
+length 13 orbits 76080 checked 522968 retained 85608 supports 5:53 6:1159 7:9085 8:26737 9:27679 10:10039 11:1305 12:23
+length 14 orbits 55788 checked 364789 retained 56122 supports 5:102 6:1383 7:8092 8:19778 9:19177 10:6653 11:601 12:2
+length 15 orbits 37261 checked 244823 retained 35465 supports 5:29 6:764 7:5663 8:14699 9:12414 10:3508 11:184
+length 16 orbits 24166 checked 149017 retained 20603 supports 5:74 6:902 7:4773 8:9504 9:7377 10:1498 11:38
+length 17 orbits 14407 checked 92567 retained 12131 supports 5:17 6:430 7:3130 8:6451 9:3865 10:509 11:5
+length 18 orbits 8704 checked 51198 retained 6458 supports 5:37 6:585 7:2332 8:3840 9:1757 10:153
+length 19 orbits 4735 checked 30490 retained 3662 supports 5:12 6:240 7:1510 8:2211 9:732 10:30
+length 20 orbits 2750 checked 15354 retained 1777 supports 5:30 6:292 7:1080 8:1084 9:258 10:6
+length 21 orbits 1378 checked 8976 retained 1028 supports 6:140 7:605 8:558 9:75
+length 22 orbits 789 checked 4111 retained 443 supports 5:19 6:155 7:380 8:215 9:20
+length 23 orbits 357 checked 2438 retained 272 supports 5:2 6:60 7:203 8:90 9:2
+length 24 orbits 206 checked 939 retained 95 supports 5:7 6:77 7:95 8:27
+length 25 orbits 82 checked 542 retained 62 supports 5:2 6:24 7:50 8:6
+length 26 orbits 49 checked 208 retained 19 supports 5:6 6:24 7:19
+length 27 orbits 16 checked 111 retained 14 supports 6:10 7:6
+length 28 orbits 10 checked 26 retained 2 supports 5:2 6:8
+representative 28 0 0 0 0 0 0 0 0 0 17 17 20 20 20 59 59 59 59 79 79 79 79 79 79 79 79 79 79
+representative 28 0 0 0 0 0 0 0 23 23 23 23 23 23 52 52 62 62 62 62 62 69 69 69 69 73 73 73 73
+representative 28 0 0 0 0 0 0 4 25 25 25 25 25 25 25 59 59 59 59 59 69 69 69 69 74 74 74 74 74
+representative 28 0 0 0 0 0 0 19 25 25 25 25 25 25 25 59 59 59 59 59 59 69 69 69 69 74 74 74 74
+representative 28 0 0 0 0 0 0 25 25 25 25 25 25 25 25 59 59 59 59 59 59 59 69 69 73 73 73 73 77
+representative 28 0 0 0 0 0 0 25 25 25 25 25 25 25 25 59 59 59 59 59 59 63 69 69 69 74 74 74 74
+representative 28 0 0 0 0 0 0 25 25 25 25 25 25 25 44 44 59 59 59 59 59 59 69 69 73 73 73 73 73
+representative 28 0 0 0 0 0 4 25 25 25 25 25 25 25 25 59 59 59 59 59 59 59 69 69 73 73 73 73 73
+representative 28 0 0 0 0 0 18 25 25 25 25 25 25 25 25 59 59 59 59 59 59 59 59 69 69 73 73 73 73
+representative 28 0 0 0 20 25 25 25 25 25 25 25 25 25 25 59 59 59 59 59 59 59 59 63 63 63 63 63 63
+length 29 orbits 2 checked 15 retained 2 supports 6:2
+representative 29 0 0 0 0 0 0 0 25 25 25 25 25 25 25 44 59 59 59 59 59 69 69 69 69 74 74 74 74 74
+representative 29 0 0 0 0 0 0 25 25 25 25 25 25 25 25 44 59 59 59 59 59 59 59 69 69 73 73 73 73 73
+length 30 orbits 2 checked 0 retained 0 supports 5:2
+representative 30 0 0 0 0 0 0 0 25 25 25 25 25 25 25 25 59 59 59 59 59 59 69 69 69 69 74 74 74 74 74
+representative 30 0 0 0 0 0 0 25 25 25 25 25 25 25 25 25 59 59 59 59 59 59 59 59 69 69 73 73 73 73 73
+length 31 orbits 0
+nonzero alphabet, total orbits 590718 largest support 12 longest with multiplicity one 29

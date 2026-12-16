@@ -1,0 +1,37 @@
+
+\subsection{The absolute sum of an inverse column}
+We can also obtain
+\begin{equation}\label{introw}
+          \log L^*_{[r]}(n)
+                =\log U_r(n)+\tfrac12\log n+o(\log n)
+\end{equation}
+uniformly. Choose the free signs in the last group independently.
+The magnitudes in $f_k$ do not depend on them, since the signed
+conjugation in $P_k$ cancels the signs of $z_k$ before taking
+the shifts. Every row of $A$ sees at least $\ell_k-d-2$ such
+signs of magnitude at least $r/99$. The absolute value of the
+sum has expectation $\gg r\sqrt{\ell_k}$ by the second and fourth
+moments. The two fixed endpoints cannot decrease the expectation
+by symmetry. Take a choice realizing
+$\norm{Af_k}_1\gg rw\sqrt{\ell_k}$.
+
+Write $p_i=C^{-1}g_i$. By \eqref{intsolve},
+\[
+ y_o=\frac{A(f_i-v_e)}{2rD},\qquad
+ \norm{v_e}_2\le\frac{r\sqrt{\ell_i}}{a^2-1}.
+\]
+It follows that $\norm{p_k}_1\ge 2\norm{y_o}_1\gg\sqrt{\ell_k}$.
+The greedy choices in \eqref{greedy} make each $|t_i|$
+at least $h^3$ times its predecessor for large $h$, since the
+subdiagonal magnitudes are $\gg r\ell_{i-1}/\sqrt D$
+and the reciprocals of the diagonal magnitudes are $Z_i$.
+After choosing the last sign, the absolute sum of the original
+coordinates is at least $|t_k|\norm{p_k}_1$, by averaging the
+two choices. Here changing $\eta_k$ affects only the last diagonal
+entry, by \eqref{ints}. Transposition proves the row assertion.
+Conversely the cofactors in one row of the inverse have sum of
+squares before division by the determinant equal to the Gram
+determinant of the remaining $n-1$ columns. By Cauchy--Binet,
+Hadamard and Cauchy--Schwarz their absolute sum is at most
+$\sqrt n(r\sqrt n)^{n-1}$. This also gives the same asymptotic
+formula without the determinant restriction.

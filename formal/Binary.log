@@ -1,0 +1,3 @@
+'Cyclic.Bin.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Bin.binary_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Bin.binary_262' depends on axioms: [propext, Classical.choice, Quot.sound]

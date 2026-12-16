@@ -1,0 +1,244 @@
+\section{The sum of the absolute values in an inverse row}\label{sec:row}
+For the binary and sign alphabets we next gain a factor of
+$n^{1/2-o(1)}$ in passing from the largest entry to the largest
+absolute row sum. We make the first border row dense and choose
+a bounded right hand side in the original equations. The small
+diagonal entry of the Schur complement is preserved exactly.
+
+\subsection{Parameters and independent column signs}
+Use the preceding binary construction with these changes. Enlarge
+$d$ to a power of four at least 16 by a Walsh tensor factor of
+bounded size. Write $n=4dm+k$ with $2\le k\le4d+1$. In the
+partition of Section~\ref{sec:width}, move at most two slices
+from the second group to the first so $b_1\equiv1\pmod3$.
+The estimates in \eqref{smallcost} still hold for large $n$.
+Now $d=6a_0+4$ and $\ell=\ell_1=db_1\equiv1\pmod 3$.
+Put $N=2\ell$.
+
+For each group use $z_i=u$ on every slice of that group, and zero
+off it. In this section use indices from zero within a slice, so
+$u_p=(-1)^p$. We choose two independent diagonal sign matrices
+$\Delta_e,\Delta_o$. Put $A_e=A\Delta_e$, $A_o=A\Delta_o$ and use
+\[
+ T=\diag(A_e,A_o),\quad
+ S_0=\begin{pmatrix}0&I\\P&0\end{pmatrix},\qquad
+ V=S_0T^\top .
+\]
+Thus $VT=DS_0$. All zero patterns are preserved. We retain
+$B,M,U,H,C$ from Section~\ref{binary}, with the new $T,V$.
+The determinant calculation \eqref{coreDet} is unchanged.
+The shift $P$ of the first group will use a separate permutation
+of internal indices on each of its $b_1$ slices. In the list of
+length $\ell$, position $j$ belongs to slice $j\bmod b_1$, so
+the shift still permutes whole slices.
+
+\subsection{Two vectors on a signed cycle}
+On the $N$ interlaced positions of the first group put
+$a=\ones-2e_1$ where $e_1$ is the \emph{second} coordinate vector.
+Define $\gamma_0=1$ and, for $0\le j<\ell$, put
+\[
+ (O_j,E_j)=(\gamma_{2j+1},\gamma_{2j+2})
+ =\begin{cases}
+ X=(-1,-1)&j\equiv0\pmod3,\\
+ Y=(0,1)&j\equiv1\pmod3,\\
+ Z=(1,0)&j\equiv2\pmod3 .
+ \end{cases}
+\]
+Since $N\equiv2\pmod6$, this specifies $\gamma_N=-\gamma_0$.
+Extend the sequence by $\gamma_{j+N}=-\gamma_j$. For the shift
+of \eqref{cycle} we claim
+\begin{equation}\label{denseidentity}
+        \gamma^\top(P^0)^q a=2\mathbf{1}_{q=0}\qquad(0\le q<N).
+\end{equation}
+Indeed, let $c_q$ be the left side. The sum of the first $N$
+entries of $\gamma$ is zero by its six-term pattern, so $c_0=2$.
+Since $(P^0-I)a=-2e_{N-1}-2e_0+2e_1$,
+\[
+ c_{q+1}-c_q=2(\gamma_{-1-q}-\gamma_{-q}+\gamma_{1-q}).
+\]
+This gives $-2$ for $q=0$, using $\gamma_{-1}=1$.
+For $1\le q\le N-2$ it vanishes by
+$\gamma_{j-1}-\gamma_j+\gamma_{j+1}=0$ for $2\le j<N$.
+
+\subsection{Realizing the vectors with ternary coefficients}
+Keep $g_i,s_i$ as in Section~\ref{binary} for $i\ge2$. Let $f$
+be the physical coordinate at position zero of the first cycle.
+We arrange that $(z_1)_f=-1$. Put
+\[
+ r_e=z_1,\quad r_o=z_1-2(z_1)_f e_f,\qquad
+ \theta_1=Q(r_e-Wr_o),\qquad g_1=U(0,0,\theta_1,r_o)^\top .
+\]
+On the first slice $Wr_o=2u$, and elsewhere it is zero. Thus
+$\theta_1$ consists of signs on the first group and is zero
+outside. In particular $G$ retains its disjoint column supports.
+For $i\ge2$ write $\theta_i=Qz_i$.
+
+Using $x_e=v_e$ and $x_o=Q^{-1}v_o+WPv_e$ as before, the lower
+equations now say
+\[
+ x_e-Dx_o-Wr_o=r_e-Wr_o,\qquad x_o-DP x_e=r_o .
+\]
+Hence the interlaced system is $I-DP^0$ after removing the
+duplicated signs of $z_1$, and its right hand side is $a$.
+Use the functional
+\begin{equation}\label{denseread}
+ s_1(v_e,v_o)=
+ \sum_{j=0}^{\ell-1}(z_1)_j
+       \big(\gamma_{2j}(x_e)_j+\gamma_{2j+1}(x_o)_j\big)
+       =s_ev_e+s_ov_o ,
+\end{equation}
+where the sum follows the cycle list. Its value is $2/Z_1$ by
+\eqref{denseidentity}, and zero on all other forcings.
+
+We now check the coefficients in the actual variables $v_e,v_o$.
+On slice $t$ assign pairs $(O_j,E_j)$ to the physical internal
+indices, starting at zero, in the order shown below. The
+multiplicities agree since $j=t+b_1 l$ and $b_1\equiv1\pmod3$.
+On slice zero assign the first cycle position to index 1, of
+type $X$, as required. Write $\omega=\sum O_j$ within the slice
+and $O_{<p}$ for the sum before index $p$.
+The coefficient of $s_e$ at the successor of the position of
+index $p$, and the coefficient of $s_o$ at index $p$, have
+respective magnitudes
+\[
+       |E_j+u_p\omega|,\qquad |2O_{<p}+O_j-\omega|.
+\]
+For the former, the part from $WPv_e$ contributes $\omega$
+times the signed shift row at $p$. At the wrap use
+$\gamma_N=-\gamma_0$. The latter follows by
+$Q^{-1}=\diag(u)Q\diag(u)$. Every six-letter block has even
+length and $O$-sum zero, so the table gives a complete check.
+The vertical bar in each of the last two columns separates
+a repeated block from its suffix.
+\begin{center}\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$t\bmod3$ & Physical order & $\omega$ & Even magnitudes & Odd magnitudes\\
+\midrule
+0 & $(YXZXYZ)^{a_0}YXZX$ & $-1$ & $001001\mid0010$ & $100010\mid1000$\\
+1 & $(XZXZYY)^{a_0}YXZY$ & $0$  & $101011\mid1101$ & $111100\mid0110$\\
+2 & $(ZYXZXY)^{a_0}ZYXZ$ & $1$  & $100100\mid1001$ & $010001\mid0100$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the row is ternary. At least a quarter of the first group's
+even positions are occupied and a quarter are free. At least a
+quarter of its odd positions are free.
+
+\subsection{Initial and final responses}
+Write $E=B-DS_0$. The matrix with off-diagonal blocks $T,V$
+and zero diagonal is $\sqrt D$ times an orthogonal matrix,
+and $\norm B_2\le2d$. Since $U/\sqrt2$ is orthogonal, we have
+\begin{equation}\label{resolvent}
+ \norm{C^{-1}}_2\le2/\sqrt D,\qquad
+ \norm{E^{-1}+S_0^{-1}/D}_2\le\frac{2d}{D(D-2d)} .
+\end{equation}
+For the second inequality use $E^{-1}+S_0^{-1}/D=
+E^{-1}B S_0^{-1}/D$ and $\norm{E^{-1}}_2\le1/(D-2d)$.
+
+Put $q_1=(0,0,s_e,s_o)U$. By block elimination,
+\[
+ q_1 C^{-1}=(s_e,s_o) E^{-1}\begin{pmatrix}-V&I\end{pmatrix}U.
+\]
+Before the last $U$, the first block of length $w$ equals
+$s_e A_e^\top/D$ up to an error of absolute sum $O(d/\sqrt D)$.
+This follows from \eqref{resolvent}, $\norm{(s_e,s_o)}_2=O(\sqrt w)$
+and $\norm V_2=\sqrt D$. Take independent random column signs in
+$A_e$ on the first group. Each coordinate of $s_e A_e^\top$
+is a sum of at least $\ell_1/4-d$ independent signs since each
+row of $A$ has just $d$ zeroes. By the second and fourth moments,
+the expected absolute sum is $\gg w\sqrt{\ell_1}$. Fix a choice
+achieving at least this expectation. The two even halves following
+multiplication by $U$ have absolute sum at least twice that of
+the first block. Since $\ell_1\gg w$, this gives
+\begin{equation}\label{firstgain}
+                         \norm{q_1 C^{-1}}_1\gg\sqrt h .
+\end{equation}
+
+Among the $w$ even positions let $F_0$ be those unused by all
+the $s_i$. The sparse selectors use at most $kd$ additional
+positions, so $|F_0|\gg w$. Choose column signs of $A_e$ on
+the last group, independently of the first group, to obtain
+\[
+           \norm{(A_e z_k)_{F_0}}_1\gg w\sqrt{\ell_k}.
+\]
+The same moment argument applies with at least $\ell_k-d$ signs
+per position. For $p_i=C^{-1}g_i$, formula \eqref{resolvent}
+gives $\norm{p_i}_2=O(1)$. On the last forcing
+$y_e=A_eP^{-1}(z_k-x_o)/D$, and $P^{-1}z_k$ differs from $z_k$
+in one sign. The change costs at most two in the absolute sum,
+and the $x_o$ term costs at most
+$\sqrt{w/D}\sqrt{2\ell_k}/(D-1)$. Thus on the two copies $F$
+of $F_0$ in the even positions we have
+\begin{equation}\label{endgain}
+                       \norm{(p_k)_F}_1\gg\sqrt{\ell_k}.
+\end{equation}
+
+\subsection{Transfer rows and the final sum}
+At least $w/5$ odd positions remain unused by all selectors
+for large $h$, since $\ell_1/w\to1$ and the other selectors
+use at most $kd$ odd positions. Partition these free positions
+into $k-1$ sets $B_i$ of size at least $w/(6k)$.
+Apply Lemma~\ref{signs} with the individual columns $Ae_j$ of
+group $i$ and the future columns as constraints. On $B_i$ the
+squared mass of each test column is at least $w/(7k)$, and
+there are at most $2\ell_i/R$ constraints. This meets the entropy
+hypothesis with $\lambda=1/(7k)$. Thus we obtain ternary rows
+$\rho_i$ supported on $B_i$, killing the future columns, with
+\[
+              \sum_{j\text{ in group }i}|\rho_i A e_j|
+                       \gg\ell_i\sqrt{D/k}.
+\]
+Choose the column signs of $A_o$ in group $i$ so
+$|\rho_i A_o\theta_i|$ equals this sum.
+On forcing $g_i$ equation \eqref{resolvent} gives
+$y_o=A_o\theta_i/D$ up to an error of Euclidean norm $O(d/D)$.
+Indeed $y=-TE^{-1}(\theta_i,r_o)^\top$ for $i=1$, with $z_i$
+in place of $r_o$ for $i\ge2$. Hence
+$|\rho_i y_o|\gg\ell_i/\sqrt{Dk}$ since the error after applying
+$\rho_i$ is $O(d/\sqrt D)$. On a later forcing $\rho_i y_o=0$
+exactly, by the group support of $v_o$.
+
+Use $q_i=(0,\rho_{i-1},s_i)U$ with $\rho_0=0$. These rows
+are ternary with disjoint supports, and $S=-LC^{-1}G$ is lower
+triangular with
+\[
+            S_{ii}=-4/Z_i,\qquad
+            |S_{i+1,i}|\gg\ell_i/\sqrt{Dk}.
+\]
+Thus $|\det J|=4^k$. Solve the bordered system with right hand
+side $(\xi,0)^\top$, choosing signs of $\xi$ to align with
+$q_1 C^{-1}$. Then
+\[
+            St=-LC^{-1}\xi,\qquad
+            p=C^{-1}\xi-\sum_i t_i p_i.
+\]
+By \eqref{firstgain}, $|t_1|\gg Z_1\sqrt h$. All entries of $S$
+and the right hand side for $t$ have magnitude $O(\sqrt h)$,
+and each $Z_i\ge h^{10}$ for large $h$. Inductively,
+\[
+  |t_i|\ge Z_i|S_{i,i-1}|\,|t_{i-1}|/8\ge h^3|t_{i-1}|.
+\]
+Indeed the sum of the bounds on all competing terms is
+$O(\sqrt h)(1+2|t_{i-1}|/h^3)$, less than half the subdiagonal
+term. Multiplication and \eqref{smallcost} give
+$|t_k|\ge D^{2w}h^{k/2-o(1)}$. Using \eqref{endgain} and
+$\norm{p_i}_2=O(1)$ to bound the earlier terms gives
+\[
+          \norm{p_F}_1\gg |t_k|\sqrt{\ell_k}
+                    \ge D^{2w}h^{(k+1)/2-o(1)}.
+\]
+Use the same shear as in Section~\ref{binary}. Its signs can
+be chosen to yield a binary matrix and a solution having a
+coordinate of magnitude at least $\norm{p_F}_1/2$, with all
+right hand side entries still bounded by one. Hence
+\[
+       \log L_{01}(n)\ge \Phi(n)+\tfrac12\log n-o(\log n).
+\]
+For signs use $L_\pm(n)\ge L_{01}(n-1)/2$ from the same
+bordering argument. For the reverse inequalities, use Cramer's
+rule with an aligned sign column. In the binary case a sign column
+is the difference of two binary columns, so the determinant in
+the numerator has magnitude at most $2(n+1)^{(n+1)/2}2^{-n}$.
+In the sign case the numerator has magnitude at most $n^{n/2}$
+and the denominator is at least $2^{n-1}$.

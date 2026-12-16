@@ -1,0 +1,37 @@
+\paragraph{Certificates for Theorem~\ref{thm:finite-products}.}
+The three entries in each row are the vector $z$ of weights and
+threshold, the row masks of $S$, and the twice-scaled dual vector
+$a$. In a mask, read the $s+1$ binary digits from least to most
+significant, replacing bits $0,1$ by $-1,1$, respectively.
+For example, $6$ in the second row represents $(-1,1,1)$.
+The script \texttt{checks/dual\_product.py} verifies $Sz=\ones$,
+$a^\top S=2e_1^\top$, the parity and sign conditions, and
+$2^{2s}g_s^2>(s+1)^{s+1}$ for $s\ge2$.
+\begin{center}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$s$ & $z$ & Row masks & $a$ \\
+\midrule
+1 & $1,0$ & $1,3$ & $1,1$ \\
+2 & $1,1,1$ & $6,5,3$ & $0,1,1$ \\
+3 & $2,1,1,1$ & $14,9,5,3$ & $1,1,1,1$ \\
+4 & $3,1,1,1,1$ & $30,17,9,5,3$ & $2,1,1,1,1$ \\
+5 & $5,1,1,2,2,2$ & $60,58,33,17,9,7$ & $2,2,1,1,1,3$ \\
+6 & $9,2,2,3,4,5,8$ & $112,92,90,102,65,41,23$ & $1,2,2,3,1,5,4$ \\
+7 & $18,3,4,5,6,7,8,16$ & $184,212,226,158,129,45,51,75$ & $2,8,4,3,1,7,5,6$ \\
+8 & $42,38,3,8,18,27,13,22,10$ & $252,210,458,58,358,406,161,345,15$ & $9,2,3,4,12,11,17,16,10$ \\
+9 & $110,52,48,40,36,28,25,19,7,94$ & $888,714,534,446,897,217,229,333,339,43$ & $30,16,36,27,28,5,34,13,12,19$ \\
+\bottomrule
+\end{tabular}\endgroup
+\end{center}
+The eight-input tuple was obtained from a matrix of degree $42$ in an
+earlier paper on positive denominators. The nine-input tuple
+uses the weights and quota of Kurz \cite[example following Table~6]{kurz}.
+The identities can be verified from the table alone.
+
+The separate script \texttt{checks/check\_low.py} carries out the
+construction of Section~\ref{sec:low} in small examples. It checks
+the resulting predicates on all $20\,884$ binary inputs across $96$
+matrices. These examples illustrate the construction and do not
+estimate its asymptotic constants.

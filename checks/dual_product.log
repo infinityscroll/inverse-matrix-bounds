@@ -1,0 +1,9 @@
+s=1, unit-margin lower bound 1, integer product multiplier 1
+s=2, unit-margin lower bound 1, integer product multiplier 2
+s=3, unit-margin lower bound 2, integer product multiplier 3
+s=4, unit-margin lower bound 3, integer product multiplier 5
+s=5, unit-margin lower bound 5, integer product multiplier 9
+s=6, unit-margin lower bound 9, integer product multiplier 17
+s=7, unit-margin lower bound 18, integer product multiplier 35
+s=8, unit-margin lower bound 42, integer product multiplier 82
+s=9, unit-margin lower bound 110, integer product multiplier 215

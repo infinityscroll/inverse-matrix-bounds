@@ -1,0 +1,102 @@
+\subsection{Products with a fixed small arity}\label{sec:finite-products}
+\begin{theorem}\label{thm:finite-products}
+For all $n,s\ge1$,
+\begin{equation}\label{eq:mixed}
+              w(n+s)\ge\frac{2s}{s+1}L_\pm(s+1)w(n).
+\end{equation}
+Moreover, if $\min(n,s)\le9$ then $w(n+s)>w(n)w(s)$, except
+for $w(2)=w(1)^2=1$.
+\end{theorem}
+\begin{proof}
+Put $R=L_\pm(s+1)$ and take the outer gate on $s$
+inputs from the proof of Theorem~\ref{gates}, permuting the
+input coordinates so the designated coefficient comes first.
+Thus on a list of at most
+$s+1$ signed inputs the margin constraints have a nonnegative linear
+combination equal to the first coefficient, with total multiplier
+mass $R$. At a vertex of its real margin-one polyhedron every input
+weight has magnitude at most $R$, by solving the tight equations.
+Hence every constraint of positive mass is tight. If fewer than
+$s+1$ have positive mass, some other tight constraint has zero mass.
+In all cases there is a tight input $y_*$ of mass $q\le R/(s+1)$.
+Complement the labels if necessary, so this input is negative.
+This may change the dual target to the negative of the first
+coefficient, which suffices.
+
+Perturb the outer form by a small positive multiple of $y_*^\top y$
+so $y_*$ becomes the unique highest negative without changing labels.
+Move the threshold to its score and add a small positive multiple
+of a strict affine form for a nonconstant gate on $n$ inputs
+attaining $w(n)$.
+The new gate agrees with the outer gate away from $y_*$ and with
+the inner gate on that input.
+
+Take any integer representation $A(y)+B(x)>t$ of the new gate
+with $A,B$ linear. All scores $A(y)+B(x)$ have the same
+parity, so we may take $t$ of the opposite parity.
+Write $M$ for the absolute sum of the coefficients of $B$ and
+$L=t-A(y_*)+M$, an odd integer between zero and $2M$. The inner
+test asks whether twice the sum of the magnitudes of the coefficients
+matching their input signs exceeds $L$. Capping each magnitude at
+$(L+1)/2$ preserves this subset test, since any capped term
+already suffices to exceed $L/2$. If the new absolute sum is $M'$,
+the new threshold on the sign cube is $L-M'$.
+Thus $L+1\ge2w(n)$. Complementing the inner test also gives
+$2M-L+1\ge2w(n)$, hence $M+1\ge2w(n)$.
+
+On every ordinary outer input the score $A(y)-t$, signed by its
+label, is at least $M+1$ by testing both extremes of $B$. At $y_*$
+the signed score is $L-M$. The dual combination bounds the magnitude
+of the first coefficient of $A$ from below by
+\[
+ (R-q)(M+1)+q(L-M)
+   =(R-2q)(M+1)+q(L+1)
+   \ge2(R-q)w(n).
+\]
+This proves \eqref{eq:mixed}.
+
+The following table gives explicit integer multipliers $g_s$ with
+$w(n+s)\ge g_s w(n)$ for every $n$. The upper bound
+$w(s)\le H_s=(s+1)^{(s+1)/2}/2^s$ is elementary.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ s&1&2&3&4&5&6&7&8&9\\
+ \lfloor H_s\rfloor&1&1&2&3&6&14&32&76&195\\
+ g_s&1&2&3&5&9&17&35&82&215
+ \end{array}
+\]
+For each $s$ the certificates in Section~\ref{sec:check} give a vector $z$
+of integral weights and threshold with odd total, a matrix $S$ of
+signed input rows satisfying $Sz=\ones$, and a nonnegative integral
+vector $a$ with
+$a^\top S=2e_1^\top$. A signed input row is the vector $(y,-1)$
+multiplied by its label. Thus each row determines both the input
+and label, and odd parity ensures no tie anywhere on the cube.
+These identities certify a unit-margin dual of mass $\sum_j a_j/2$
+and a tight input of mass $\min_j a_j/2$. The same proof, using
+the supplied representation instead of a vertex, gives the multiplier
+$g_s=\sum_j a_j-\min_j a_j$. For $s=9$ we use the weights and
+quota of Kurz \cite[example following Table~6]{kurz}. For weights
+$v$ and quota $Q$ in bits the sign-input threshold is
+$2Q-1-\sum_i v_i$. Since $g_s>\lfloor H_s\rfloor$
+for $2\le s\le9$, all corresponding products are strict.
+
+It remains to prove $w(n+1)>w(n)$ for $n\ge2$. Choose a nonconstant
+extremal gate $G$ that is not a dictator or its negation, taking
+the OR gate if $w(n)=1$. Switch input signs to make it monotone.
+A player present in every winning set cannot coexist with a
+player winning alone, since this would force dictatorship.
+Taking the dual $-G(-x)$ if necessary, assume every input with
+just one negative coordinate still wins. Form the conjunction
+of $G$ with a new positive bit $y$, a threshold gate by giving
+$y$ a sufficiently large weight and shifting the threshold.
+Any integral representation at $y=1$ realizes $G$, so some
+relevant coordinate has weight at least $w(n)$. Indeed irrelevant
+coordinates may be fixed, and relevant weights are positive by
+monotonicity. The all-positive score exceeds the score with just
+that coordinate negative by at least $2w(n)$. The latter score
+is at least one, while flipping just $y$ from the all-positive
+input gives a score at most minus one. Thus the new weight is
+at least $w(n)+1$. Finally $w(1)=w(2)=1$ by the integral upper
+bound and the example of a single input coordinate.
+\end{proof}

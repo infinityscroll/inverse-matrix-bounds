@@ -1,0 +1,114 @@
+\section{Sharing the binary carries}\label{sec:share}
+All logarithms in the main text are to base two. A row or matrix is
+binary if its entries are zero or one. Put $S(c)=\sum_{c_i<0}|c_i|$.
+Call $c$ balanced when $\ones^\top c=0$. Every subset of coordinates
+of a balanced $c$ sums to a number in $[-S(c),S(c)]$.
+
+\begin{lemma}\label{lem:round}
+Let $B$ be an $h\times(h+1)$ binary matrix with primitive signed
+maximal-minor vector $c$, where $h\ge1$. If $|t|\le\|c\|_1/2$,
+$t\in\Z$, then some $q\in\Z^{h+1}$ satisfies
+\[
+ q^\top c=t,\qquad
+ \|q\|_\infty\le K=\left\lceil\tfrac12+
+                 \sqrt{\tfrac h2\ln(4(h+1))}\right\rceil .
+\]
+\end{lemma}
+\begin{proof}
+Take an integral B\'ezout solution $q_0$. Put
+$z=t\operatorname{sgn}(c)/\|c\|_1$, so $q_0-z=B^\top u$ for a
+real $u$. Round the $u_i$ independently to a floor or ceiling with
+mean $u_i$, obtaining $v$. Each entry of $B^\top(u-v)$ has mean zero
+and is a sum of at most $h$ independent variables in intervals of
+length one. Its two-sided tail at $x$ is at most $2\exp(-2x^2/h)$.
+Indeed the log moment generating function of a centered summand has
+value and derivative zero at zero and second derivative at most
+$1/4$ by the variance bound for the exponentially tilted law.
+Multiply moment bounds and optimize at $4x/h$. Thus with probability
+at least $1/2$ all deviations are at most the displayed square root.
+Take $q=q_0-B^\top v$ and use $\|z\|_\infty\le1/2$.
+\end{proof}
+
+\begin{lemma}[Binary powers]\label{lem:grid}
+Let $k\ge1$, $v=\max(3,\lceil\sqrt{k}\rceil)$ and $p=k+2v$.
+There exists a binary matrix $G$ with $p-1$ rows and $p$ columns,
+numbered from zero, with the following properties.
+\begin{enumerate}
+\item Deleting column zero gives a unimodular matrix. There is an
+integral vector $z\in\ker G$ with $z_i=2^i$ for $0\le i<k$.
+\item Let $d=(d_0,\ldots,d_{k-1},0,\ldots,0)^\top$ and $t=z^\top d$.
+If $|t|,|d_i|\le S$, then the unique solution of
+\[
+                  d+G^\top y=t e_0
+\]
+has $|y_j|\le s_j S$, where the $s_j$ are nonnegative integers
+depending only on $k$, and $\|G^\top s\|_\infty\le4v+1$.
+It is integral for integral $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Place position $i$ in the cell
+$(i\bmod v,(i+\lfloor i/v\rfloor)\bmod v)$.
+These cells are distinct. Successive positions have different rows
+and columns, including at a wrap, since the second coordinate advances
+by one or two modulo $v$. Write $\mathcal M$ for the $2v$ labelled
+row and column masks, each containing at most $v$ positions.
+
+Use variables $x_0,\ldots,x_{k-1}$ and a helper $u_M$ per mask.
+Take the following $p-1$ equations. The last line uses the two masks
+$M,N$ through position $i$.
+\begin{align*}
+ u_M+\sum_{j\in M}x_j&=0 &&(M\in\mathcal M),\\
+ u_M+u_N+\sum_{j\in(M\cup N)\setminus\{i\}}x_j+x_{i+1}&=0
+        &&(0\le i<k-1).
+\end{align*}
+All coefficients are binary since $i+1\notin M\cup N$.
+Subtracting the two mask rows leaves $x_{i+1}-2x_i=0$.
+Eliminate the helpers first to see the unit minor. Taking $x_0=1$
+gives $z$. In the drawing below the labels are the positions when
+$k=9$. For instance the two masks through $0$ include $3,6$ and
+$5,7$, respectively, and neither contains $1$.
+\[
+  \begin{array}{c|ccc} &0&1&2\\\hline
+     0&\mathbf0&3&6\\
+     1&7&1&4\\
+     2&5&8&2
+  \end{array}
+\]
+
+For the adjoint equation, the unit minor first gives every coordinate
+equation except zero. Multiplication by $z^\top$ then forces the
+remaining equation. Write $a_i$ for the unknown corresponding to
+carry row $i$. The helper columns force the mask unknowns to be
+$-\sum_{i\in M,\,i<k-1}a_i$. Thus
+\[
+        a_{-1}=-t,\qquad 2a_i=d_i+a_{i-1}\quad(0\le i<k-1).
+\]
+This gives $|a_i|\le S$. Use shift $s_j=1$ on each carry and
+$s_M=|M\cap[0,k-2]|$ on each mask. A helper column has load at most
+$2v$. Each digit column meets two mask rows and at most $2v+1$
+carry rows. This proves the bound, including $k=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+Let $B,c$ be as in Lemma~\ref{lem:round}, with $c$ balanced.
+Take $k=\lceil\log(2K+1)\rceil$, and $p$ as in
+Lemma~\ref{lem:grid}. All integers $t$ with $|t|\le S(c)$ are
+determinants of order $h+p$ binary matrices whose first $h+p-1$
+Smith factors are one. Only $k$ rows vary with $t$.
+\end{proposition}
+\begin{proof}
+For a rounded solution $q$ subtract $\min_i q_i$ from all entries.
+This preserves the scalar product with $c$ and gives integers from
+zero to $2K$. Write the $k$ binary digit rows of these integers,
+least significant first, as the first $k$ rows of $U$, setting the
+other $2v$ rows to zero. Then
+\[
+                 A_t=\begin{pmatrix} B&0\\U&G^\top\end{pmatrix}
+\]
+has determinant $\pm t$, since unimodular elimination leaves the
+single row $z^\top U$ below $B$. The orientation is independent of
+$t$ and can be fixed by one common row permutation. Deleting the row
+for position zero and any original column gives the corresponding
+minor of $B$ up to sign. Their gcd is one, even when $t=0$.
+\end{proof}

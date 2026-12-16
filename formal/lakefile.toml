@@ -1,0 +1,12 @@
+name = "cyclic_checks"
+version = "0.1.0"
+defaultTargets = ["CyclicProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "CyclicProof"
+roots = ["Closed", "System", "Square", "Radius", "Interlace", "Skew", "Theorem", "Pair", "Seam", "Pivot", "Walsh", "Extend", "RationalEntry", "Repair", "Complement", "Slots", "DoubleSeed", "Binary"]

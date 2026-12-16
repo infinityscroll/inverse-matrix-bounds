@@ -1,0 +1,25 @@
+dimension 1 nonzero sites 2 maximal cliques 2 distinct terminal atoms 0 largest terminal length 0
+length 2 multisets 1 site counts [(2, 1)]
+dimension 1 empty level 3 maximum 2
+maximal multiplicity profiles [((1, 1), 1)]
+unit circuit [((-1,), 1), ((1,), 1)] minor 1
+dimension 2 nonzero sites 8 maximal cliques 4 distinct terminal atoms 0 largest terminal length 0
+length 2 multisets 4 site counts [(2, 4)]
+length 3 multisets 4 site counts [(3, 4)]
+length 4 multisets 4 site counts [(3, 4)]
+dimension 2 empty level 5 maximum 4
+maximal multiplicity profiles [((1, 1, 2), 4)]
+unit circuit [((-1, -1), 1), ((1, -1), 1), ((0, 1), 2)] minor 1
+dimension 3 nonzero sites 26 maximal cliques 16 distinct terminal atoms 2 largest terminal length 4
+length 2 multisets 13 site counts [(2, 13)]
+length 3 multisets 44 site counts [(3, 44)]
+length 4 multisets 172 site counts [(3, 36), (4, 136)]
+length 5 multisets 404 site counts [(4, 128), (5, 276)]
+length 6 multisets 680 site counts [(4, 204), (5, 216), (6, 260)]
+length 7 multisets 560 site counts [(4, 72), (5, 216), (6, 264), (7, 8)]
+length 8 multisets 336 site counts [(4, 96), (5, 168), (6, 72)]
+length 9 multisets 104 site counts [(5, 96), (6, 8)]
+length 10 multisets 48 site counts [(4, 48)]
+dimension 3 empty level 11 maximum 10
+maximal multiplicity profiles [((1, 2, 3, 4), 48)]
+unit circuit [((-1, -1, -1), 3), ((1, 0, -1), 2), ((1, -1, 1), 1), ((0, 1, 1), 4)] minor -3

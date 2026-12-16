@@ -1,0 +1,189 @@
+\section{Unimodular binary matrices from an open path}\label{sec:unimod}
+
+The logarithmic cost of prescribing an arbitrary determinant in
+Section~\ref{sec:interval} can be avoided for determinant one. We
+will use the polynomial identity twice. The second use turns a
+change of size $D$ in the shift into a sum of outer products of
+integer vectors with entries of magnitude at most two. This allows all the
+long cycles to be joined into a path with no factor lost at a join.
+
+\begin{theorem}\label{thm:unimod}
+Suppose \eqref{eq:poly} holds with width $e$ and length $a$.
+In this section put $d=4e$, $D=da$, $L=2d(a+1)$, $h=2L$.
+There is a binary matrix of absolute determinant one, of order
+$h+O(d\log(2d))$, with an inverse entry of magnitude at least
+\[
+                     \frac{D^{L-1}}{4d^2h}.
+\]
+Consequently at every sufficiently large order $n$ one may impose
+absolute determinant one on the binary matrices in
+Theorem~\ref{thm:inv}, and $2^{n-1}$ on the sign matrices,
+possibly increasing the absolute constant in $\Gamma$.
+\end{theorem}
+
+\paragraph{From bounded products to binary entries.}
+We use the following elementary form of the extra equations in
+Lemma~\ref{lem:encoding}.
+
+\begin{lemma}\label{lem:expand}
+Let $B$ be binary of order $h$ and let
+$A=B+\sum_{i=1}^k s_i t_i^\top$ be nonsingular, where
+$s_i,t_i\in\mathbb Z^h$ have entries of magnitude at most $M\ge1$.
+Then a binary matrix of order $h+O(k\log(2M))$ has determinant
+$\det A$ and contains $A^{-1}$ as the upper left block of its inverse.
+\end{lemma}
+\begin{proof}
+For each pair, add equations with fresh unit pivots that compute
+two copies of $-t_i^\top x$, where $x$ is the original vector.
+Use the base $-2$ expansion of $t_i$ and the two-copy recurrence
+of Lemma~\ref{lem:encoding}, working downwards. There are
+$O(\log(2M))$ equations. From a pair of copies of any value, form two
+copies of its negative double using two fresh variables, each with a
+row setting its sum with the preceding pair to zero. In the original
+equations use one copy of each power times $-t_i^\top x$ according to
+the digits of $-s_i$. These are binary coefficients. Eliminating all
+the added variables gives exactly $Ax$, and the auxiliary block is
+triangular with diagonal one. The inverse assertion follows by taking
+arbitrary right hand sides in the original rows and zeros elsewhere.
+\end{proof}
+
+\subsection{A different arrangement of the sign blocks}
+
+Let $F$ denote the polynomial of width $e$ in the theorem. Set
+$m=a+1$, $w=dm$, $N=2m$. Write $H_2=\left(\begin{smallmatrix}1&1\\
+1&-1\end{smallmatrix}\right)$ and $H_4=H_2\otimes H_2$.
+On $m$ time slices of $d$ coordinates use the cyclic shift
+$(Pv)_t=v_{t+1}$. For a matrix polynomial $G(z)=\sum_j G_jz^j$
+write $G[P]$ for the block matrix acting by
+$(G[P]v)_t=\sum_j G_jv_{t+j}$. Thus
+\[
+              A=(H_4\otimes F)[P],\qquad A^\top A=D I_w .
+\]
+The blocks of $A$ at equal times vanish. Every other entry is a sign
+since the powers $1,\ldots,a$ are exactly the nonzero residues.
+
+On each time slice put $Q_*=Q\operatorname{diag}(u)$ and
+$W_*=\ones u^\top$, with $Q,u$ as in Section~\ref{sec:cycle}.
+Use the same symbols for their block diagonal repetitions. We have
+\[
+ Q_*^2=I,\quad W_*^2=0,\quad Q_*W_*=-W_*,\quad W_* Q_*=W_* .
+\]
+Indeed $Q_* \ones=-\ones$ and $u^\top Q_*=u^\top$ on one
+slice by skew symmetry and $Qu=-\ones$. Now set
+\[
+ T=\begin{pmatrix}A&0\\0&A\end{pmatrix},\quad
+ V=\begin{pmatrix}0&A^\top\\PA^\top&0\end{pmatrix},\quad
+ B=\begin{pmatrix}Q_*&W_*\\W_*P&Q_*\end{pmatrix},\quad
+ M=\begin{pmatrix}I&T\\V&B\end{pmatrix}.
+\]
+The four order-$L$ blocks of $M$ have disjoint supports covering
+every position with a sign. In a diagonal quadrant of these blocks
+the missing entries of $A$ are filled by $I$ and $Q_*$. In the
+other two quadrants $W_*$ and $W_*P$ fill the missing positions
+of $A^\top$ and $PA^\top$, respectively. Thus $H=UMU$ is a sign
+matrix, with the order-$h$ Walsh mixing matrix $U$ of
+Section~\ref{sec:cycle}.
+
+The point of this arrangement is the following exact reduction of
+the lower Schur complement $E_0=B-VT$.
+\begin{equation}\label{eq:two}
+ X E_0 Y = I-D S,\qquad
+ X=\begin{pmatrix}Q_*&W_*\\0&I\end{pmatrix},\quad
+ Y=\begin{pmatrix}I&0\\W_*P&Q_*\end{pmatrix},\quad
+ S=\begin{pmatrix}0&I\\P&0\end{pmatrix}.
+\end{equation}
+Indeed $X^2=Y^2=I$ and $X B Y=I$ by the four identities above and $PW_*=W_*P$.
+Also $VT=DS$ and $X S Y=S$. The absolute row and column sums of
+$X$ and $Y$ are at most $2d$. In particular their Euclidean
+operator norms are at most $2d$.
+
+\subsection{Joining the cycles without large coefficients}
+
+Interleave the two halves of an $L$-vector as the even and odd
+times of $N=2m$ time slices. Then $S$ is the shift by one with
+$d$ disjoint cycles, each of length $N$. Define the order-$L$
+matrix
+\[
+ C=\operatorname{diag}\big(F(z)\otimes H_2,F(z)\otimes H_2\big)[S].
+\]
+The polynomial identity gives $C^\top C=(D/2)I$, and $CS=SC$.
+Since $a<N$, all entries of $C$ belong to $\{0,\pm1\}$. The scalar $D/2$
+is important here.
+
+Group the $d$ coordinates into consecutive pairs as in the tensor
+product with $H_2$. Let $x$ be the vector of $L$ ones, and let $y$
+equal $u$ on every time slice. By the last tensor factor,
+$C^\top x$ is supported on cycles indexed by the first member of
+each pair and $C^\top y$ on those indexed by the second member.
+List the cycles in that order, with increasing time inside each
+cycle. Write $J_0$ for the matrix with ones just above the diagonal
+in this listing and zeros elsewhere. It has no wrap at the end.
+Then
+\begin{equation}\label{eq:open}
+ E=C(I-DJ_0)C^{-1}=I-DS+2C(S-J_0)C^\top .
+\end{equation}
+In fact $C^{-1}=2C^\top/D$ and the cyclic part commutes with $C$.
+The matrix $S-J_0$ has one nonzero row at the end of each cycle.
+It is a sum of $d$ outer products $p_i r_i^\top$, with $p_i$ the
+coordinate vector at the end, and $r_i$ the coordinate vector at
+the start minus that at the next start. For the last cycle omit
+the second term. Hence no entry of $C p_i$ exceeds one in magnitude
+and none of $C r_i$ exceeds two.
+
+Let $K=E^{-1}$. We have $\det E=1$ and
+\[
+ K=C\Big(\sum_{j=0}^{L-1}D^jJ_0^j\Big)C^{-1},
+ \qquad \|K\|_2\ge D^{L-1},\qquad y^\top K x=0 .
+\]
+The norm is the Euclidean operator norm. The inequality follows
+from the top right entry in the displayed sum, since $C$ is a
+scalar times an orthogonal matrix. The last equality follows
+from upper triangularity and the order of the supports.
+Consequently both $E_\sigma=E+\sigma xy^\top$, $\sigma\in\{1,-1\}$,
+have determinant one and
+\[
+                   E_\sigma^{-1}=K-\sigma Kxy^\top K .
+\]
+Their average is $K$. Choose a sign for which
+$\|E_\sigma^{-1}\|_2\ge D^{L-1}$.
+
+\subsection{Back to a binary matrix}
+
+Replace the lower right block $B$ of $M$ by
+$B+X(E_\sigma-I+DS)Y$, calling the result $M_\sigma$.
+By \eqref{eq:two} its lower Schur complement is $X E_\sigma Y$.
+Thus $|\det M_\sigma|=1$ and the lower right block of its inverse is
+$Y E_\sigma^{-1}X$. Its norm is at least $D^{L-1}/(4d^2)$ by the
+bounds on the two involutions. Since $U/\sqrt2$ is orthogonal,
+the matrix $B_\sigma=U M_\sigma U/2$ has the same singular values
+as $M_\sigma$. In particular $|\det B_\sigma|=1$ and some entry of
+$B_\sigma^{-1}$ has magnitude at least $D^{L-1}/(4d^2h)$.
+
+Let $\iota$ embed an $L$-vector in the lower half, filling the
+upper half with zeros. Equations~\eqref{eq:two} and \eqref{eq:open}
+give
+\[
+ B_\sigma=\frac{H+\sigma gq^\top}{2}
+       +\sum_{i=1}^d (U\iota X C p_i)
+                       (U\iota Y^\top C r_i)^\top,\qquad
+ g=U\iota Xx,\quad q=U\iota Y^\top y .
+\]
+Both $g$ and $q$ are sign vectors. Indeed $Xx=(-\ones,\ones)^\top$
+and $Y^\top y=y$, since $W_*\ones=0$ and $u^\top W_*=0$.
+Multiply each row by the corresponding entry of $\sigma g$ and
+each column by the corresponding entry of $q$. The first summand
+becomes binary. The factors of each remaining outer product
+have entries of magnitude at most $4d$, by the row and column
+bounds in \eqref{eq:two}. Apply Lemma~\ref{lem:expand}. This proves
+the finite assertion of Theorem~\ref{thm:unimod}.
+
+For the assertion at order $n$, take the common width $e$ in
+Lemma~\ref{lem:packets} for lengths up to $n$ and set $d=4e$.
+If $b=\lceil K_0d\log(2d)\rceil$ bounds the extra order for an
+absolute $K_0$, take $a=\lfloor(n-b)/(4d)\rfloor-1$.
+Then $n-h<b+4d$. The loss in the logarithm from the explicit
+inverse bound at $h$ is $O(d+\log h)$ relative to $\Phi(h)$,
+as in Lemma~\ref{lem:gaps}. Padding with the identity and
+increasing $C$ to absorb $d\log(2d)$ into $\Gamma(n)$ gives
+the result. Apply \eqref{eq:convert} at order $n-1$ for the sign
+case.

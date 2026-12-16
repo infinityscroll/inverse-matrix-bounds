@@ -1,0 +1,13 @@
+B columns [(1, 1, 1, 1), (0, -1, -1, -1), (-1, 0, -1, -1), (-1, -1, 0, 1)] X (1, -1, 1, -1) Y (-1, 0, 1, -1) h (5, 2, 4, 2) k (6, 4, 3, 2) det 1
+-2 [((0, 1, -1, 0), 0)]
+ row r (0, 1, -1, 0) products -2 1 raw Y 1
+-1 [((1, 0, -1, -1), 0), ((-1, 1, 0, 1), 0)]
+ row r (1, 0, -1, -1) products -1 1 raw Y 0
+0 [((0, 0, 0, 0), 0)]
+ row r (0, 0, 0, 0) products 0 0 raw Y 0
+1 [((1, -1, 0, -1), 0), ((-1, 0, 1, 1), 0)]
+ row r (-1, 0, 1, 1) products 1 -1 raw Y 0
+2 [((0, -1, 1, 0), 0)]
+ row r (0, -1, 1, 0) products 2 -1 raw Y -1
+length 11 empty directions 104 example (-2, -2, -2, -1)
+length 12 empty directions 104 example (-2, -2, -2, -1)

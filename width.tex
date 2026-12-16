@@ -1,0 +1,136 @@
+\section{Orthogonal columns and signed rows}\label{sec:width}
+\subsection{The external input}
+\begin{lemma}[From Kolpakov {\cite[Lemmas 4--5 and (2)]{kol}}]\label{width}
+For each large $X$ there is a common integer $d\ge8$ divisible by
+eight, $d=(\log X)^{o(1)}$, such that for every positive integer
+$a\le X$ there is a $d$ by $d$ polynomial matrix
+\[
+       F(z)=\sum_{j=1}^a T_j z^j,\qquad
+       F(z^{-1})^\top F(z)=daI_d,
+\]
+with all $T_j$ sign matrices.
+\end{lemma}
+\begin{proof}[Derivation from the cited bound]
+In the notation of \cite{kol}, take $t=1+\lfloor\log X\rfloor$.
+Equation (2) there bounds $F(t)$, the width exponent in that paper,
+by $O(3^{\log^*t})$, where $\log^*$ counts iterated logarithms down to
+at most two. All positive lengths below $2^t$ admit packets of the
+same width $d=2^{F(t)}$. Their polynomial matrix $A_0(z)$ satisfies
+$A_0(z^{-1})^\top A_0(z)=2aI_d$. Each row of each coefficient
+has one signed entry in each of the two column colors. As in the
+proof of Lemma 5 there, apply a Walsh matrix of order $d/2$ to each
+color on the right. This fills every coefficient with signs and
+multiplies its polynomial Gram constant by $d/2$. Shift the exponents
+by one and, if needed, tensor with a fixed Walsh factor to make
+$8\mid d$. Finally $3^{\log^*t}=o(\log t)$, by applying
+$\log^*y\le 2+\log\log y$ for large $y$ to $y=\log\log t$.
+\end{proof}
+
+Appendix~\ref{app:packet} gives a derivation with a weaker
+recurrence sufficient for this lemma.
+Here we use the polynomial conclusion, including its dependence
+on the number theory of Drappeau and Shao \cite{ds}. Existence of
+ordinary Hadamard matrices at the corresponding orders would by
+itself give less information about the zero positions.
+
+Take $X=n$ and write
+\begin{equation}\label{sizes}
+ n=h+k,\quad h=4w,\quad w=dm,\quad D=d(m-1),\qquad 1\le k\le4d .
+\end{equation}
+Evaluate $F$ for $a=m-1$ on the cyclic shift of order $m$.
+Explicitly, use $w$ coordinates grouped in $m$ slices of $d$ coordinates
+each, and set $(Ax)_t=\sum_{j=1}^{m-1} T_j x_{t-j}$ modulo $m$.
+Then $A^\top A=DI_w$. Its diagonal blocks vanish and every other
+entry is a sign.
+
+Partition the slices into $k$ groups $I_i$ of sizes $b_i$, with
+$\ell_i=db_i$ coordinates per group. Set $R=\lceil(dk\log h)^3\rceil$
+and use
+\[
+ b_i=\lfloor m/R^{i-1}\rfloor-\lfloor m/R^i\rfloor\quad(i<k),
+ \qquad b_k=\lfloor m/R^{k-1}\rfloor .
+\]
+We use repeatedly that, for all sufficiently large orders,
+\begin{equation}\label{smallcost}
+ b_i\ge m/(2R^{k-1}),\qquad \sum_{j>i}b_j\le 2b_i/R,\qquad
+ k^2\log R=o(\log h).
+\end{equation}
+These follow from $k\le4d$ and $d=(\log n)^{o(1)}$. In particular
+every $b_i$ tends to infinity uniformly in $i$.
+
+\subsection{A row with exact linear constraints}
+We use $\norm{\cdot}_2$ for Euclidean length or the induced matrix norm.
+A sign chosen independently at random below is uniform on $\{-1,1\}$.
+\begin{lemma}\label{signs}
+Let $c_1,\ldots,c_b\in\RR^w$ be orthogonal of squared length $V$.
+Let $B\subseteq[w]$ and suppose $\norm{(c_t)_B}_2^2\ge\lambda V$ for
+all $t$, where $0<\lambda\le1$. Let $F_0$ have $w$ rows, $p$ columns
+and entries in $\{0,\pm1\}$. If $8p\ln(2w+1)\le\lambda b$, there is
+a ternary row $\rho$ supported on $B$ with
+\[
+       \rho F_0=0,\qquad
+       \sum_{t=1}^b |\rho c_t|\ge b\sqrt{\lambda V}/(16\sqrt3).
+\]
+\end{lemma}
+\begin{proof}
+Let $\xi$ consist of independent random signs on $B$ and zeroes
+elsewhere. Put $Y=\xi^\top F_0$ and $\mu=\EE(\xi\mid Y)$.
+By the entropy bound for a sign with mean $x$, in nats,
+$H\le\ln2-x^2/2$. This follows by two differentiations.
+Conditional subadditivity and the fact that $Y$ is a function of
+$\xi$ give
+\[
+ \tfrac12\EE\norm\mu_2^2\le |B|\ln2-H(\xi\mid Y)
+     =H(Y)\le p\ln(2w+1).
+\]
+By orthogonality, $\sum_t\EE(\mu^\top c_t)^2\le V\EE\norm\mu_2^2$.
+Consequently at least $b/2$ indices satisfy
+$\EE(\mu^\top c_t)^2\le\norm{(c_t)_B}_2^2/2$.
+
+Take an independent conditional copy $\xi'$ given $Y$ and put
+$\rho=(\xi-\xi')^\top/2$. It kills $F_0$.
+For each of the indicated indices, with $L=\norm{(c_t)_B}_2$,
+\[
+   \EE(\rho c_t)^2=\tfrac12(L^2-\EE(\mu^\top c_t)^2)\ge L^2/4,
+   \qquad \EE(\rho c_t)^4\le3L^4 .
+\]
+The fourth moment follows by convexity from the fourth moment of
+a signed sum, by expansion. Interpolation gives
+$\EE|\rho c_t|\ge(\EE(\rho c_t)^2)^{3/2}/(\EE(\rho c_t)^4)^{1/2}
+\ge L/(8\sqrt3)$. Summing proves existence.
+\end{proof}
+
+\subsection{Two elementary identities}
+On a list of length $s$, let $P^0$ read the next entry with a minus
+sign only from the last to the first. Then $(P^0)^s=-I$ and
+\begin{equation}\label{cycle}
+ \det(I-aP^0)=1+a^s,\quad
+ (I-aP^0)^{-1}=\frac{\sum_{j=0}^{s-1}a^j(P^0)^j}{1+a^s}
+ \qquad(a>1).
+\end{equation}
+The determinant follows from the two nonzero permutation terms.
+On input $\ones$ the sum of the first and last output entries is
+$2/(1+a^s)$, as every positive power in the sum cancels there.
+Conjugating the shift by a diagonal sign matrix has the same effect
+if the input and both output readings are signed accordingly.
+
+We will border a nonsingular $h$-square matrix $C$ by $k$ columns
+$G$, $k$ rows $L$ and a zero $k$-square corner. Put $S=-LC^{-1}G$.
+Then
+\begin{equation}\label{border}
+ J=\begin{pmatrix}C&G\\L&0\end{pmatrix},\quad
+ \det J=\det C\det S,\qquad
+ J\binom p t=\binom0{e_1}\ \Longleftrightarrow\
+ St=e_1,\quad p=-C^{-1}Gt.
+\end{equation}
+If $S$ is lower triangular and the sign of each diagonal entry can
+be chosen independently, with all other entries fixed, the choices
+may ensure
+\begin{equation}\label{greedy}
+            |t_k|\ \ge\
+    \frac{\prod_{i<k}|S_{i+1,i}|}{\prod_{i\le k}|S_{ii}|}.
+\end{equation}
+Indeed choose the sign of $t_i$ by choosing the sign of $S_{ii}$
+after the earlier entries have been fixed. Choose it so that
+$S_{i+1,i}t_i$ does not cancel the sum of the earlier terms in
+row $i+1$. The last sign remains free.

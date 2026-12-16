@@ -1,0 +1,3 @@
+95 seeded full-rank examples, 20628 Boolean inputs checked.
+30 with extra anchors, maximum 2.
+Plus split triangle case Δ=4, index factors [2, 2], 256 Boolean inputs.

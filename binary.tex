@@ -1,0 +1,221 @@
+\section{Binary matrices}\label{binary}
+Use the groups in \eqref{sizes}--\eqref{smallcost}. We specify the
+rectangular couplings first. For $t$ a slice let $U_t$ indicate its
+$d$ coordinates, and put $c_t=A U_t$. These are orthogonal, have
+squared length $dD$, and have entries of magnitude at most $d$.
+
+\subsection{Choosing rows and signs}
+Reserve the last slice of each group. For $i<k$ there exist disjoint
+sets $B_i$ of nonreserved output positions with
+$\norm{(c_t)_{B_i}}_2^2\ge dD/(3k)$ for all $t\in I_i$.
+Indeed color all outputs independently with $k$ colors. For each
+$t\in I_i$ the squared mass in color $i$, divided by $d^2$, is a
+sum of independent variables in $[0,1]$ with mean $D/(dk)$.
+The multiplicative Chernoff bound makes the chance of obtaining
+less than half the mean at most $\exp(-D/(8dk))$. A union bound
+over the $m$ slices suffices. Removing the reserved positions costs
+at most $kd^3=o(dD/k)$ in squared mass per vector.
+
+For each $i<k$, Lemma~\ref{signs} supplies a ternary row $\rho_i$
+supported on $B_i$ satisfying
+\begin{equation}\label{transfer}
+ \rho_i A e_j=0\quad\text{for coordinates $j$ in later groups},
+ \qquad \sum_{t\in I_i}|\rho_i c_t|\gg b_i\sqrt{dD/k}.
+\end{equation}
+Here the number of constraints is at most $2db_i/R$.
+The hypothesis on entropy follows from the choice of $R$.
+Put $\rho_0=0$. When $k=1$ no row selection is needed.
+
+Within each slice put $Q_{ij}=\sgn(j-i)$, $u_i=(-1)^{i-1}$,
+$W=u\ones^\top$, using indices starting at one. Use $Q,W$ also
+for their block diagonal repetitions. Then
+\[
+ Q^{-1}_{ij}=(-1)^{i+j}Q_{ij},\quad Q u=-\ones,\quad
+ W^2=0,\quad Q^{-1}W^\top Q=-W .
+\]
+Indeed $Q\diag(u)Q=\diag(u)$, since the diagonal entries are
+$-\sum_{j\ne i}u_j=u_i$ and, for $i<j$, the off-diagonal
+entries are $u_i+u_j+2\sum_{i<l<j}u_l=0$.
+The other identities follow by summation and skew symmetry.
+Both operator norms are at most $d$.
+
+In group $i$ choose a vector $z_i$, zero off that group, whose block
+at $t\in I_i$ is $\sigma_t u$ with $\sigma_t$ a sign.
+For $i<k$, choose the signs so that
+$|\rho_i A Q z_i|=\sum_{t\in I_i}|\rho_i c_t|$.
+For $i=k$ choose them so that
+\begin{equation}\label{finalmass}
+                    \norm{A z_k}_1\ge D\sqrt{b_k/3}.
+\end{equation}
+To see the latter, write $u^{(t)}$ for $u$ supported on slice $t$,
+and let $a_j^2=\sum_{t\in I_k}(A u^{(t)})_j^2$.
+Then $\sum_j a_j^2=b_k dD$ and $a_j\le d\sqrt{b_k}$.
+For independent signs the fourth moment estimate in
+Lemma~\ref{signs} gives $\EE|(Az_k)_j|\ge a_j/\sqrt3$.
+Sum and use $\sum_j a_j\ge\sum_j a_j^2/(d\sqrt{b_k})$.
+
+\subsection{A system of signed shifts}
+List the $\ell_i$ coordinates in group $i$ by running through all
+its slices before advancing the internal coordinate. Use the same
+ordering of internal coordinates within each slice, choosing the
+last to have entry $+1$ in $u$. Let $P_i$ be the signed shift
+$P^0$ in \eqref{cycle} on this list conjugated by $\diag(z_i)$
+restricted to the group. Their union $P$ is a signed permutation
+taking each whole slice to a whole slice.
+Use the following matrices, writing $I$ for the identity of the
+required order.
+\[
+ T=\begin{pmatrix}A&0\\0&A\end{pmatrix},\quad
+ V=\begin{pmatrix}0&A^\top\\PA^\top&0\end{pmatrix},\quad
+ B=\begin{pmatrix}Q&W^\top\\ WP&Q^{-1}\end{pmatrix},
+ \qquad M=\begin{pmatrix}I&T\\V&B\end{pmatrix}.
+\]
+Put
+\[
+ U=\begin{pmatrix}I&I\\ I&-I\end{pmatrix},\quad
+ H=UMU,\quad C=H/2,\qquad
+ \beta_i=(0,0,Qz_i,z_i)^\top,\qquad g_i=U\beta_i .
+\]
+Here and below a tuple of vector blocks with a transpose means
+their vertical concatenation.
+The four $2w$-square blocks $I,T,V,B$ have disjoint supports
+partitioning all positions. In the lower left quadrant of those
+blocks, $PA^\top$ vanishes precisely on the blocks filled by
+$WP$, because $P$ permutes slices. Thus $H$ is a sign matrix.
+The columns $g_i$ form a ternary matrix $G$ with disjoint supports
+covering all rows, since $Qu=-\ones$ on a slice. In particular
+$g=G\ones$ is a sign vector.
+
+Solve $M(y_e,y_o,v_e,v_o)^\top=\beta_i$. The response $p_i=C^{-1}g_i$
+equals $U(y_e,y_o,v_e,v_o)^\top$, as $U^2=2I$. The upper equations
+give $y_s=-A v_s$ for $s=e,o$. The lower equations are
+\[
+ Qv_e-(DI-W^\top)v_o=Qz_i,\qquad
+ Q^{-1}v_o-(DI-W)Pv_e=z_i.
+\]
+Eliminating $v_o$ using the pivot $Q^{-1}$, and using
+$(DI+W)(DI-W)=D^2I$, gives
+\begin{equation}\label{coreDet}
+ |\det C|=|\det M|=|\det(I-D^2P)|=\prod_i Z_i,
+ \qquad Z_i=1+D^{2\ell_i}.
+\end{equation}
+Indeed the remaining pivot is $Q(I-D^2P)$ and the determinants
+of the two $Q$ factors cancel.
+
+Set $x_e=v_e$ and $x_o=Q^{-1}v_o+WPv_e$. Since $Wz_i=0$,
+\begin{equation}\label{interlace}
+       x_e-Dx_o=z_i,\qquad x_o-DP x_e=z_i .
+\end{equation}
+For the first equality, substitute $Q^{-1}v_o=x_o-WPv_e$ into
+the first lower equation after multiplication by $Q^{-1}$.
+The error is $W(x_o-DPv_e)=Wz_i=0$ by the second equation.
+Interlacing $e,o$ in group $i$ now gives the shift of
+\eqref{cycle} on $2\ell_i$ coordinates conjugated by the doubled
+signs of $z_i$. Other groups have zero solution. In particular
+$\norm{(x_e,x_o)}_2\le\sqrt{2\ell_i}/(D-1)$ by the reverse triangle
+inequality.
+
+Write $f_i,l_i$ for the first and last coordinate indices in the group.
+Define the row $s_i$ on $(v_e,v_o)$ by
+\[
+ s_i(v_e,v_o)=(z_i)_{f_i}(v_e)_{f_i}
+             +(z_i)_{l_i}(Q^{-1}v_o+WPv_e)_{l_i}.
+\]
+It reads $2/Z_i$ on its own solution and zero on all others.
+This row is ternary. In the last slice the row of $W$ at $l_i$
+consists of ones because the last internal coordinate has $u$-entry
+one. The negative wrap in $P$ cancels the displayed coefficient
+of $(v_e)_{f_i}$. The remaining terms on $v_e$ are distinct signed
+coordinates in the first slice. The terms on $v_o$ are signed
+coordinates in the reserved last slice.
+
+\subsection{Transferring the large response}
+In the notation of \eqref{border}, take the $i$-th row of $L$ to be
+\[
+                  q_i=(0,\rho_{i-1},\eta_i s_i)U,
+                       \qquad\eta_i\in\{-1,1\}.
+\]
+The pairs of final blocks here are the domain of $s_i$. The rows are
+ternary with disjoint supports. Indeed on even positions only the
+$s_i$ terms appear. On odd positions the $\rho_j$ use disjoint
+sets excluding the slices reserved for the $s_i$.
+The Schur complement $S$ has diagonal $-4\eta_i/Z_i$. To see the
+remaining entries, use \eqref{interlace} to obtain
+\[
+ v_o=Q(I-W/D)x_o,\qquad
+ y_o=AQz_i/D-AQ(I-W/D)v_e/D.
+\]
+For the forcing $g_i$ the vector $v_o$ is supported on group $i$.
+Hence $\rho_j y_o=0$ whenever $i>j$, by \eqref{transfer}. For $i<k$,
+\begin{align*}
+ |\rho_i y_o|
+ &\ge c b_i\sqrt{d/(Dk)}
+      -\frac{\sqrt{wD}\,d(1+d/D)\sqrt{2\ell_i}}{D(D-1)}
+   \ \gg\ \frac{\sqrt h}{R^{k-1}\sqrt{dk}} .
+\end{align*}
+The error is $O(d/\sqrt D)$, and $c>0$ is absolute.
+Since $q_jp_i$ reads twice the corresponding row on the solution,
+$S$ is lower triangular and the displayed bound applies to half the
+subdiagonal magnitude. Equations \eqref{border} and \eqref{greedy}
+give $|\det J|=4^k$ and a choice of signs with
+\begin{equation}\label{before}
+ |t_k|\ge 4^{-k}\prod_i Z_i
+ \left(\frac{c'\sqrt h}{R^{k-1}\sqrt{dk}}\right)^{k-1}
+ \ge D^{2w}h^{(k-1)/2-o(1)}
+\end{equation}
+by \eqref{smallcost}. The sign of $t_k$ is still free.
+
+\subsection{A final gain in passing to binary entries}
+We need a large $\ell_1$ mass on positions not used by the rows
+of $L$. For the solution with forcing $g_k$,
+\[
+         y_e=A P^{-1}(z_k-x_o)/D.
+\]
+The vector $P^{-1}z_k$ agrees with $z_k$ except for one sign
+change, and each column of $A$ has absolute sum $D$.
+By \eqref{finalmass},
+\[
+       \norm{y_e}_1\ge\sqrt{b_k/3}-2-
+           \frac{\sqrt{wD}\sqrt{2\ell_k}}{D(D-1)}.
+\]
+The even positions of $p_k$ are $y_e\pm v_e$, with total absolute
+sum at least $2\norm{y_e}_1$. They have bounded Euclidean norm
+because $\norm{y_e}_2\le\sqrt{2D\ell_k}/(D-1)$.
+The rows of $L$ occupy at most $2kd$ of these positions.
+Writing $F$ for the remaining even positions, discarding the occupied
+positions costs only $O(\sqrt{kd})$ in absolute sum. Thus
+$\norm{(p_k)_F}_1\gg\sqrt{b_k}$.
+
+The sign of $t_k$ does not affect $F$ or any earlier $t_i$. Since
+$p=-\sum_i t_i p_i$, one of the two choices gives
+\[
+  \norm{p_F}_1\ge |t_k|\norm{(p_k)_F}_1
+     \ge D^{2w}h^{k/2-o(1)} .
+\]
+Choose a sign vector $\delta$ agreeing with every row $q_i$ on
+its support. On $F$ choose the signs to align with $p_F$, reversing
+them all if necessary to ensure $|\delta^\top p|\ge\norm{p_F}_1$.
+Consider the two shears
+\[
+ J_\e=J\begin{pmatrix}I&0\\ \e\ones\delta^\top/2&I\end{pmatrix}
+       =\begin{pmatrix}(H+\e g\delta^\top)/2&G\\ L&0\end{pmatrix},
+ \qquad \e=\pm1 .
+\]
+The extra variables in \eqref{border} become
+$t_i-\e\delta^\top p/2$. Choose $\e$ so the last has magnitude
+at least $\norm{p_F}_1/2$. Multiply the first $h$ rows by the signs
+of $\e g$, the first $h$ columns by $\delta$, and the remaining
+columns by $\e$. Every entry is now zero or one, and determinant
+and inverse entries retain their absolute values. Since $D=h/4-d$,
+\[
+ \log(D^{2w}h^{k/2})=\Phi(h)+\tfrac{k}2\log h-O(d)
+                   =\Phi(n)-O(d+k).
+\]
+This proves the binary lower bound. For the sign case take such
+a binary matrix $B_0$ of order $n-1$. Then
+\[
+ \begin{pmatrix}1&\ones^\top\\\ones&\ones\ones^\top-2B_0\end{pmatrix}
+\]
+has absolute determinant $2^{n-1}|\det B_0|$ and lower right
+inverse block $-B_0^{-1}/2$. Use
+$\Phi(n-1)=\Phi(n)-\tfrac12\log n+O(1)$.

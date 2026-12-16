@@ -1,0 +1,90 @@
+a d h bits-Z gcd det-and-cofactor
+1 2 16 8 1 yes
+2 2 24 24 1 yes
+4 2 40 60 1 yes
+8 2 72 144 1 yes
+10 2 88 191 1 yes
+16 2 136 340 1 yes
+20 2 168 448 1 yes
+32 2 264 792 1 yes
+1 4 32 32 1 yes
+2 4 48 72 1 yes
+4 4 80 160 1 yes
+8 4 144 360 1 yes
+1 8 64 96 1 yes
+2 8 96 192 1 yes
+4 8 160 400 1 yes
+1 16 128 256 1 yes
+omitted correction 2 2 24 5592405
+a d r order bits-Z absdet
+1 2 1 17 24 1
+2 2 1 25 48 1
+2 4 1 49 120 1
+4 4 1 81 240 1
+4 2 2 41 140 1
+8 2 3 73 331 1
+10 2 1 89 279 1
+10 2 2 89 367 1
+16 2 1 137 476 1
+1 8 1073741825 65 2081 1
+2 4 17 49 317 1
+1 2 987654321 17 503 1
+32 2 1 265 1056 1
+Verified packets (length, width) and full-sign Gram identities
+1 2
+2 2
+3 8
+5 8
+6 8
+7 32
+9 8
+10 8
+12 8
+18 8
+Order 128 and 192 sign cores and the two binary borders
+3 8 128 294 1 yes
+5 8 192 511 1 yes
+Order 129 integer border
+3 8 1 129 422 1
+length width order certified-radius tested-targets
+1 2 29 510 1021
+2 2 41 33554430 10
+1 4 49 8589934590 10
+4 2 57 2305843009213693950 10
+8 2 89 44601490397061246283071436545296723011960830 10
+10 2 109 3518437208883199999999999999999999999999999999999999999998 10
+saturation length width h bits-Z padded-order-or-0
+1 2 16 8 117
+2 2 24 24 223
+4 2 40 60 0
+1 4 32 32 0
+2 4 48 72 247
+8 2 72 144 271
+16 2 136 340 0
+10 2 88 191 0
+8 4 144 360 0
+2 8 96 192 0
+4 8 160 400 0
+1 16 128 256 0
+32 2 264 792 0
+11 signed multipliers passed
+binary 270 delete 266 265 abs-det 4 abs-minor-bits 793
+ternary 265 delete 265 265 abs-det 1 abs-minor-bits 1056
+prescribed 109 delete 109 89 abs-det 123456789012345678901234567890 abs-minor-bits 192
+open length width sign h final-order check cofactor-bits method
+open 1 2 1 64 142 unit cofactor bits 95 direct
+open 1 2 -1 64 134 unit cofactor bits 95 direct
+open 2 2 1 96 178 unit cofactor bits 188 direct
+open 2 2 -1 96 178 unit cofactor bits 189 direct
+open 4 2 1 160 252 unit cofactor bits 397 eliminated
+open 4 2 -1 160 248 unit cofactor bits 397 eliminated
+open 1 4 1 128 310 unit cofactor bits 255 eliminated
+open 1 4 -1 128 306 unit cofactor bits 255 eliminated
+open 8 2 1 288 378 unit cofactor bits 860 eliminated
+open 8 2 -1 288 378 unit cofactor bits 860 eliminated
+open 10 2 1 352 450 unit cofactor bits 1108 eliminated
+open 10 2 -1 352 442 unit cofactor bits 1108 eliminated
+prescribed order 109 19 primes, product > 2^551, det sign +, minor sign -
+binary order 270 47 primes, product > 2^1363, det sign +, minor sign -
+ternary order 265 46 primes, product > 2^1334, det sign +, minor sign -
+open order 248 43 primes, product > 2^1247, det sign +, minor sign -

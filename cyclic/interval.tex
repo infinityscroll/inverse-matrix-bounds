@@ -1,0 +1,87 @@
+\section{Prescribing every determinant in an interval}\label{sec:interval}
+
+Define $I(n)$ to be the largest integer $M$ such that every integer
+in $[-M,M]$ is a determinant of a binary matrix of order $n$.
+Let $I_{\rm cyc}(n)$ impose in addition that the first $n-1$ Smith
+invariant factors are one. This definition includes zero, for which
+the matrix has rank $n-1$. The corresponding cokernels are cyclic.
+
+\begin{theorem}\label{thm:interval}
+As $n\to\infty$,
+\[
+ \Phi(n)-O((\log n)^2)
+ \ \le\ \log I_{\rm cyc}(n)\ \le\ \log I(n)
+ \ \le\ \Phi(n)+O(\log n).
+\]
+The lower bound holds using matrices of a common shape. At each
+order the same rows are used for every target, apart from $O(\log n)$
+variable rows.
+\end{theorem}
+
+We give the conversion in detail. It combines a rounded B\'ezout
+completion, as in Chen et al.~\cite{chen}, with the use of extra
+binary rows to encode bounded coefficients, as in
+Shitov~\cite{shitov}. An interval of targets is obtained from a
+single vector of maximal minors.
+
+\begin{lemma}\label{lem:encoding}
+Let $B$ be an $h\times(h+1)$ binary matrix of full row rank whose
+signed vector of maximal minors $c$ is primitive. Put
+$k=\lceil\log_4(3h+4)\rceil$. Each integer $b$ with
+$|b|\le\|c\|_\infty$ is a determinant of a binary matrix $A$ of
+order $h+1+4k$ with the first $h+4k$ Smith factors equal to one.
+For $|b|=1$, some inverse column contains $\pm c$.
+\end{lemma}
+
+\begin{proof}
+By primitivity choose $q_0\in\mathbb Z^{h+1}$ with $q_0^\top c=b$.
+The row space of $B$ is $c^\perp$, so
+\[
+          q_0=\frac{bc}{c^\top c}+B^\top u .
+\]
+Subtract $B^\top v$, where $v$ rounds each component of $u$ to a
+nearest integer. The result $q$ satisfies $q^\top c=b$ and
+$\|q\|_\infty\le1+h/2$. In particular it has an expansion
+\[
+             q=\sum_{j=0}^{2k-1}(-2)^j b_j
+             \qquad (b_j\in\{0,1\}^{h+1}).
+\]
+Indeed the $4^k$ digit strings in each coordinate have distinct
+values by reduction modulo two and induction. They fill the integer
+interval $[-2s,s]$ for $s=(4^k-1)/3\ge h+1$ by counting.
+
+Start with $Bx=0$. For each $j=2k-1,\ldots,0$ add two new variables
+$y_j,y'_j$ and binary equations
+\[
+       y_j+y_{j+1}+y'_{j+1}+b_j^\top x=0,\qquad
+       y'_j+y_{j+1}+y'_{j+1}+b_j^\top x=0 ,
+\]
+where the index $2k$ represents zero constants. Finish with
+$y_0=0$. The new variables have a unit triangular block, and
+elimination leaves $-q^\top x=0$ as the last equation.
+Thus $|\det A|=|b|$. Fix the cofactor orientation or swap two rows
+to obtain $\det A=b$. The sign needed is independent of $b$.
+Deleting the final equation and any one of the original columns
+leaves a minor of magnitude $|c_i|$, by the same triangular block.
+Their gcd is one, which proves the Smith assertion by the
+determinantal divisor formula. For $|b|=1$, solving with unit right
+hand side in the final equation gives $x=\pm c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Set $x=n-1-4\lceil\log_4(3n+4)\rceil$ in Lemma~\ref{lem:gaps}.
+The resulting order has $n-h=O(\log n)$ by \eqref{eq:slow}.
+Use the binary rectangular matrix from Theorem~\ref{thm:finite}.
+It has $\|c\|_\infty\ge2Z$ and therefore
+$\log\|c\|_\infty\ge\Phi(n)-O((\log n)^2)$. Apply
+Lemma~\ref{lem:encoding} and pad by an identity block to order
+$n$. Only the rows containing the $b_j$ vary. The upper bound
+is the binary determinant bound.
+\end{proof}
+
+The same proof with $b=1$ gives an inverse entry of magnitude
+at least $2^{\Phi(n)-O((\log n)^2)}$ at every large order with
+binary absolute determinant one. Using \eqref{eq:convert} gives the
+same logarithmic estimate for sign matrices with absolute determinant
+$2^{n-1}$. These determinant requirements are stronger than in
+Theorem~\ref{thm:inv}, at the cost of a larger error.

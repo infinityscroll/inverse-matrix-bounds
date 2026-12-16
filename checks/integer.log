@@ -1,0 +1,8 @@
+n=65 r=1 Pell=(1,0) sizes=[2] determinant=-1 entry[65,65] digits=49 loss_bits=32.000
+n=65 r=41 Pell=(17,12) sizes=[2] determinant=-1 entry[65,65] digits=152 loss_bits=32.000
+n=98 r=1 Pell=(1,0) sizes=[2, 1] determinant=1 entry[98,97] digits=87 loss_bits=31.095
+n=98 r=41 Pell=(17,12) sizes=[2, 1] determinant=1 entry[98,97] digits=244 loss_bits=31.595
+n=98 r=1024 Pell=(17,12) sizes=[2, 1] determinant=1 entry[98,97] digits=378 loss_bits=36.238
+n=163 r=1 Pell=(1,0) sizes=[3, 1, 1] determinant=-1 entry[163,161] digits=169 loss_bits=34.943
+n=163 r=41 Pell=(17,12) sizes=[3, 1, 1] determinant=-1 entry[163,161] digits=430 loss_bits=36.003
+n=130 r=1400 Pell=(577,408) sizes=[3, 1] determinant=1 entry[130,129] digits=533 loss_bits=30.618

@@ -1,0 +1,118 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{193E60}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Binary determinants, exact denominators and color counts},pdfauthor={}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Binary determinants and exact denominators}}
+\fancyhead[R]{\small Preprint\enspace|\enspace\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ones}{\mathbf1}
+\setlength{\parskip}{2.2pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink}\textbf{RESEARCH PREPRINT}\hfill 16 December 2026}
+\par\smallskip\hrule\bigskip
+{\LARGE\bfseries\noindent Binary determinants, exact denominators\\[3pt]and color counts\par}
+
+\begin{abstract}
+How many rows of a binary matrix need to change to realize every
+determinant in an interval of near-maximal length? We give a family
+with $(\tfrac12+o(1))\log_2 n$ variable rows at order $n$, attaining
+the counting bound to leading order. The construction represents
+$k$ powers of two by a binary system on $k+O(\sqrt k)$ variables.
+Its transpose admits a bounded solution, which lets us prescribe
+a determinant $m$ and require the inverse row sums to be nonnegative,
+one of them exactly $1/m$. The number of rows is within a logarithmic
+additive term of the Hadamard lower bound. This gives corresponding
+estimates for positive discrepancy, arbitrary color counts, and
+indecomposable regular hypergraphs.
+\end{abstract}
+
+\section{Results}
+Put $\Phi(x)=\tfrac12x\log_2 x-x$ and let $R(m)\ge4$ be the unique
+real solution of $\Phi(R(m))=\log_2 m$ for $m\ge1$.
+Write $t(m)$ for the least order of a nonsingular binary matrix
+whose inverse row sums are nonnegative and have least common
+denominator $m$. This formulation originates in the study of
+hypergraphs \cite{ak,av}. We prove the following stronger statement.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $m$ there is a binary matrix $D$ with
+\[
+        |\det D|=m,\quad D^{-1}\ones\ge0,\quad
+          (D^{-1}\ones)_i=1/m\text{ for some }i .
+\]
+Its order can be taken at most $R(m)+(\tfrac12+o(1))\log_2 R(m)$
+as $m\to\infty$. Conversely $t(m)\ge R(m)-O(1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:interval}
+For each sufficiently large $n$, a family of binary matrices of
+order $n$ with only $(\tfrac12+o(1))\log_2 n$ variable rows realizes
+every integer from $-M$ to $M$ as its determinant, where
+\[
+  \log_2 M\ge\Phi(n)-(\tfrac14+o(1))(\log_2 n)^2 .
+\]
+The cokernels are cyclic, including at zero. The leading constant
+on the number of variable rows is best possible.
+\end{theorem}
+
+\paragraph{Method and dependencies.}
+We use the rounded B\'ezout method of \cite{chen} with independent
+rounding and the idea of encoding a short integer row by binary
+rows as in \cite{shitov}. The new step is to share carries between
+a grid of digit positions. Each carry is obtained by eliminating
+two masks, with one equation per bit after a lower-order overhead.
+The transposed system has an integral solution with a particularly
+small shift to the positive orthant.
+
+The inverse-entry input for every order is stated explicitly in
+\eqref{eq:input}. It is proved in an accompanying research draft
+\cite{inv}, using the preprint \cite{kol}. The estimates for all
+orders depend on those arguments. The finite reductions can be
+used with any unimodular binary matrix. Theorem~\ref{thm:colors}
+gives the application to hypergraphs. For its last lower bound we
+include the polynomial comparison from \cite{grav} as an appendix
+so that it can be checked independently.
+
+\input{grid}
+\input{lift}
+\input{colors}
+
+\paragraph{Scope and research process.}
+These arguments concern existence. They do not prove monotonicity
+of $g$ or that all smaller positive degrees occur at an extremal
+order. No optimality is claimed for the additive logarithmic loss.
+OpenAI Codex was used to develop arguments, write and run tests,
+search the literature and draft this note. The overlap with the
+companion papers is identified above. Priority and validity
+require independent review.
+
+\appendix
+\input{comparison}
+
+\begin{thebibliography}{12}
+\bibitem{ak} N. Alon, D. J. Kleitman, C. Pomerance, M. Saks and P. Seymour, \href{https://math.dartmouth.edu/~carlp/alonetal.pdf}{The smallest $n$-uniform hypergraph with positive discrepancy}, Combinatorica \textbf{7} (1987), 151--160.
+\bibitem{av} N. Alon and V. H. V\~u, \href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs}, J. Combin. Theory Ser. A \textbf{79} (1997), 133--160.
+\bibitem{chen} J. Chen, Y. Feng, Y. Liu and W. Wu, \href{https://doi.org/10.1007/s11424-024-1313-6}{On the probability of generating a primitive matrix}, J. Syst. Sci. Complex. \textbf{37} (2024), 1755--1771. See also \href{https://arxiv.org/abs/2105.05383v2}{arXiv:2105.05383v2}, Section 3.2.
+\bibitem{kol} A. Kolpakov, \href{https://hexagonmath.org/pdf/2612.00445v3}{Hadamard orders in short intervals}, Hexagon 2612.00445v3 (4 December 2026), Lemmas 4--5 and equation (2).
+\bibitem{shitov} Y. Shitov, \href{https://doi.org/10.13140/RG.2.2.32216.35842}{The range of 0-1 determinants is large}, preprint, November 2025.
+\bibitem{cw} J. O. Choi and D. B. West, \href{https://doi.org/10.4310/JOC.2018.v9.n1.a3}{Decomposition of regular hypergraphs}, J. Combin. \textbf{9} (2018), 21--33.
+\bibitem{flat} V. Reis and T. Rothvoss, \href{https://arxiv.org/pdf/2303.14605}{The subspace flatness conjecture and faster integer programming}, arXiv:2303.14605, Theorem 65.
+\bibitem{inv} \emph{Anti-Hadamard matrices and intervals of binary determinants}, accompanying draft of 16 December 2026, Theorem 5.1. See the companion cyclic construction in this repository.
+\bibitem{split} J. Prajapati, \href{https://github.com/infinityscroll/positive-discrepancy}{Positive discrepancy and the denominators of binary matrices}, preprint, 14 December 2026.
+\bibitem{parts} \emph{Prescribed color counts in uniform hypergraphs}, unpublished manuscript, 15 December 2026.
+\bibitem{grav} \emph{Integer relations, large inverses and the range of binary determinants}, unpublished manuscript, 15 December 2026. The appendix uses the earlier, weaker form of the comparison theorem.
+\end{thebibliography}
+\end{document}

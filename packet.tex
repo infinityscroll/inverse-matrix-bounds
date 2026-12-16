@@ -1,0 +1,127 @@
+\section{Deriving the polynomial width estimate}\label{app:packet}
+Here we give details of the input to Lemma~\ref{width}. We follow
+Kolpakov's packet construction and low-digit argument \cite{kol}.
+For our weaker target it suffices to recurse on just the exact
+lengths. This gives a factor seven in the recurrence in place
+of the sharper two-function analysis in \cite{kol}. The analytic
+input is the published smooth-summand theorem \cite{ds}.
+
+For a polynomial matrix put $V^*=V(z^{-1})^\top$. A packet of
+length $a$ and width $k$, a power of two at least two, satisfies
+\[
+ V=\sum_{i=0}^{a-1}V_i z^i,\qquad V^*V=2aI_k .
+\]
+Color the indices of the square matrix with two equally frequent
+colors, using the same coloring $\eta$ on both axes. Every $V_i$
+is ternary with exactly one nonzero per color in every row and in
+every column. The Walsh matrix of order two supplies length one.
+Direct sums and common permutations allow any greater power-of-two
+width with any prescribed balanced coloring. We describe the two
+operations of \cite[Lemma 4]{kol} to specify the identities used.
+
+At common width, lengths $a,b$ give length $2ab$. Indeed, for
+packets $V,W$ take
+\[
+   V(z^{2b})\diag(z^{b\eta(j)})W(z).
+\]
+The Gram constants multiply. At exponent $2bi+b\delta+j$,
+$0\le j<b$, $\delta\in\{0,1\}$, the intermediate index must
+have color $\delta$. In a given row of $V_i$ this leaves just
+one term, giving a signed row of $W_j$. The same reasoning
+starting from a column gives the column condition.
+Taking $b=1$ doubles the length at no width cost.
+
+At widths $k,l$ and lengths $a,b$, one obtains length $N=2a+b$
+at width $2kl$. Use a constant length-one packet $C$ of width
+$k$. Write $T^\#=z^{N-1}T^*$ and set
+\[
+ A=\left(C\diag(z^{(a+b)\eta(j)})V(z)\right)\otimes I_l,\qquad
+ B=I_k\otimes z^a W(z),\qquad
+ P=\begin{pmatrix} A&B\\-B^\#&A^\#\end{pmatrix}.
+\]
+Then $A^*A=4aI$ and $B^*B=2bI$. Both identities also hold in
+reverse order by squareness. The two tensor factors commute,
+including after taking adjoints, so $P^*P=2NI$. Only diagonal
+blocks occur in the first and last $a$ coefficients, only the
+other two occur between them. Reversal preserves this division.
+Adding the two tensor-index colors modulo two and ignoring the
+block index gives the required supports, by the same one-term
+argument. These operations build every positive length at some
+width, since we may add two at a time.
+
+Let $f(t)$ be the least log-width sufficient for every integer
+length $1\le u<2^t$. For all large $t$ set
+$B_0=\lceil C_0\log(2t)\rceil$ with $C_0$ a sufficiently large
+absolute constant, and $v=f(B_0)$. We will show that
+\[
+                 f(t)\le7v+8.
+\]
+
+\paragraph{An approximation.}
+For $1\le u<2^t$ of bit length $s$, there is a packet of log-width
+at most $H=3v+2$ and length $2^e u$, $0\le e\le\lfloor s/16\rfloor$.
+For $s\le B_0$ take $e=0$. Otherwise use \cite[Theorem 2.4,
+Propositions 8.2 and 8.4]{ds} with first powers and three summands.
+For an absolute constant $\kappa$ every sufficiently large $u$ is a
+sum of three positive integers with prime factors at most $s^\kappa$.
+Indeed one may take the smoothness parameter to be a sufficiently
+large fixed power of $\ln u$, so the limiting saddle-point parameter
+exceeds $2/3$ and the product of the real and local densities is
+bounded below.
+
+Within each summand group prime factors in order, closing each
+group on first reaching $2^{64}$ and allowing one final smaller
+group. For the integer one use a single group of product one.
+The products are below $2^{64}s^\kappa<2^{B_0}$, so exact
+packets at log-width $v$ suffice. With $g$ groups, the first
+operation gives the chosen summand times $2^{g-1}$. Since all
+but possibly the last group have product at least $2^{64}$,
+$g-1\le s/64$. Put $e=\lfloor s/16\rfloor$. Double the first
+summand to the multiplier $2^e$ and the other two to $2^{e-1}$,
+which is possible for $s>B_0$ and large $t$. Use the latter two
+as exterior lengths in successive $2a+b$ operations. This proves
+the approximation.
+
+\paragraph{Shortening the exponent.}
+For odd $h<2^t$ of bit length $s$, we can instead obtain
+$2^e h$ with $e\le\lceil\log t\rceil$ at log-width at most
+$2H+3$. We may take $s\ge8$. Let $R$ be the largest power of
+two at most $s/4$, so $R>s/8$. Starting with $P=1$, for
+$a=1,2,4,\ldots,R/2$ replace $P$ by $Pz$ where $z$ is the
+least positive residue of $hP^{-1}$ modulo $2^{2a}$. Before
+each replacement $P\equiv h\bmod 2^a$, so $z=1$ or
+\[
+       z=1+2^j Q,\qquad a\le j<2a,\qquad 1\le Q<2^{2a-j}.
+\]
+In the latter case $Q$ has at most $a$ bits, and the preceding
+approximation uses an exponent at most $\lfloor a/16\rfloor
+\le j-1$. Double up to $2^{j-1}Q$ and use this as exterior
+length around one at width two. Thus each nontrivial $z$ is
+available exactly at log-width $H+2$.
+
+Their packet product gives $2^eP$ at that same width with
+$e\le\log R$, using length one if there are no such factors.
+Now $P\equiv h\bmod 2^R$ and $\log P<2R\le s/2$ since
+$\sum_a2a=2R-2$. In particular $u=(h-P)/2^R$ is a positive
+integer of at most $s$ bits. Its approximate exponent is at
+most $\lfloor s/16\rfloor\le R-1$. Taking exterior length
+$2^{R+e-1}u$ around $2^eP$ gives the stated bound.
+
+\paragraph{Exact length.}
+For an odd target $q<2^t$ take $K=1+\lceil\log t\rceil$
+and its least positive residue $b$ modulo $2^K$. This has
+log-width at most $v$ since $K\le B_0$. If $q>b$, write
+$q-b=2^j h$ with $h$ odd and $j\ge K$. The shortened exponent
+for $h$ is at most $j-1$. Insert the resulting length after
+doubling to $2^{j-1}h$ around $b$. The log-width is at most
+$2H+3+v+1=7v+8$. Even targets follow by doubling.
+
+For clarity, this recurrence gives $f(t)=o(\log t)$ without
+tracking the iterated logarithm. For a sufficiently large fixed
+cutoff and a sufficiently large constant $A$, induction gives
+$f(t)\le A\sqrt{\log(2t)}$. Indeed
+$7\sqrt{\log(2B_0)}+8\le\sqrt{\log(2t)}$ beyond that cutoff
+and the bounded initial segment is finite. Fill the two colors
+by Walsh blocks as in Lemma~\ref{width}, choosing
+$t=1+\lfloor\log X\rfloor$. This gives all the asserted
+polynomial matrices.

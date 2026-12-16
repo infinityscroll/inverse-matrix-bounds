@@ -1,0 +1,161 @@
+\input{preamble}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink}\textbf{RESEARCH PREPRINT}\hfill 16 December 2026}
+\par\smallskip\hrule\bigskip
+{\LARGE\bfseries\noindent Inverse matrices and threshold weights\\[3pt]in every dimension\par}
+\begin{abstract}
+We determine the largest integer weight required by a strict affine
+threshold gate to within a factor $n^{o(1)}$ in every sufficiently
+large dimension $n$. The same estimate holds for the reciprocal
+of the worst geometric margin. The extremal integer weight is
+strictly supermultiplicative for all sufficiently large sums of
+the two arities. A separate composition argument proves strictness
+whenever the smaller arity is at most nine, except at $(1,1)$.
+For gates testing equality we characterize the extremal weight
+by a binary circuit and show that it is constant over a range
+of arities at fixed solution dimension. We also determine, to
+the same precision, the largest
+inverse entry and absolute row sum for binary, sign and bounded integer
+matrices. For integer entries in $[-r,r]$ the estimates hold uniformly
+in positive integer $r$, even at determinant one. A consequence for
+regular hypergraphs is a matching estimate for the maximum denominator
+of a positive solution to a nonsingular binary system with right
+hand side all ones. We also prove eventual supermultiplicativity
+for the maximum indecomposable degree of a regular multihypergraph,
+using a bound on nonnegative circuit decompositions.
+The construction uses a polynomial matrix
+bound of Kolpakov, an entropy argument for selecting rows, and
+a pair of short periodic patterns on a signed cycle.
+\end{abstract}
+
+\section{Introduction}
+The weight of a strict affine threshold gate on the sign cube
+is the least possible maximum absolute input coefficient in a
+strict integral representation. Let $w(n)$ be the greatest
+weight of such a gate on $n$ inputs. We show that
+\[
+            w(n)=2^{-n} n^{(n+1)/2+o(1)} .
+\]
+In particular $w(a+b)>w(a)w(b)$ whenever $a,b$ are positive
+and their sum is sufficiently large. We also prove this for every
+pair with $\min(a,b)\le9$ except $(1,1)$, where equality holds
+(Theorem~\ref{thm:finite-products}).
+Thus the untreated cases of this question of Alon and V\~u
+\cite[Section 4]{av} form a finite set with both arities at least
+ten. Section~\ref{sec:products} proves the non-strict inequality
+for sufficiently large sums of arities for the maximum degree of
+indecomposable regular hypergraphs, and for generic coin weighing
+except when the smaller arity is four.
+For equality tests on the binary cube, the corresponding largest
+weight is $2^{-n}n^{n/2+o(1)}$, a factor $n^{1/2+o(1)}$ smaller.
+Section~\ref{sec:exact} gives an exact characterization in terms
+of primitive binary relations. This sharpens the bounds in
+\cite[Theorem 3]{bhps}. We also give an upper bound depending on the dimension of the
+true inputs, improving the dependence on dimension in \cite{chs}.
+We begin with a matrix problem.
+
+Let $\chi_{\mathcal A}(n)$ denote the largest magnitude of an inverse entry
+of a nonsingular matrix of order $n$ with entries in the finite alphabet
+$\mathcal A$. Use subscripts $01$, $\pm$ and $[r]$ for the binary
+alphabet $\{0,1\}$, the signs $\{-1,1\}$ and $[-r,r]\cap\Z$,
+respectively. A superscript $*$ restricts the maximum to absolute
+determinant one. Let $L_{\mathcal A}(n)$ denote the corresponding
+maximum of the sum of the absolute entries in one inverse row. Set
+\[
+ \Phi(x)=\tfrac12 x\log x-x,\qquad
+ U_r(n)=(r\sqrt{n-1})^{n-1},
+\]
+with logarithms to base two unless explicitly specified.
+\begin{theorem}\label{main}
+As $n\to\infty$,
+\begin{align*}
+ \log\chi_{01}(n)&=\Phi(n)+o(\log n),\\
+ \log\chi_\pm(n)&=\Phi(n)-\tfrac12\log n+o(\log n),\\
+ \log\chi^*_{[r]}(n),\ \log\chi_{[r]}(n)
+     &=\log U_r(n)+o(\log n).
+\end{align*}
+The last estimate holds uniformly for all integers $r\ge1$.
+The first two lower bounds hold with absolute determinants
+$4^k$ and $2^{n-1}4^{k'}$, respectively, where $k,k'=(\log n)^{o(1)}$.
+\end{theorem}
+\begin{theorem}\label{sums}
+For the corresponding row sums,
+\begin{align*}
+ \log L_{01}(n)&=\Phi(n)+\tfrac12\log n+o(\log n),\\
+ \log L_\pm(n)&=\Phi(n)+o(\log n),\\
+ \log L^*_{[r]}(n),\ \log L_{[r]}(n)
+             &=\log U_r(n)+\tfrac12\log n+o(\log n),
+\end{align*}
+again uniformly for positive integer $r$.
+\end{theorem}
+
+For the upper bounds, a binary determinant of order $s$ has magnitude
+at most $(s+1)^{(s+1)/2}2^{-s}$. Replace each bit $b$ by $1-2b$
+and border by ones, subtract the first row from the others, and use
+Hadamard's inequality. The same row subtraction shows that a sign
+determinant of order $n$ is divisible by $2^{n-1}$. Thus Cramer's
+rule bounds the first two maxima by $2^{1+\Phi(n)}$ and
+$(n-1)^{(n-1)/2}2^{1-n}$, respectively. The remaining upper bound
+is $U_r(n)$, directly by the same inequalities.
+
+Graham and Sloane \cite{gs} studied the binary and sign problems
+under the name anti-Hadamard matrices. Alon and V\~u
+\cite[Section 2]{av}, building on H{\aa}stad's work on threshold
+gates, gave the lower exponent $\tfrac12 n\log n-2n-o(n)$ in all
+orders, and a sharper estimate for powers of two. A recent formal
+construction \cite{cslib} produces binary matrices of absolute
+determinant four and order $2m+6$ from a Hadamard matrix of order
+$m$, with a lower bound $((m+4)/4)^{m-1}$ for the inverse.
+In the present construction the size of a cofactor and the determinant
+of the full matrix must be controlled simultaneously. Even losing a
+single dimension at the end generally costs a power of $n$.
+
+\paragraph{Idea of the proof.}
+A polynomial matrix gives a matrix $A$ with orthogonal columns of
+equal length. At first this restricts the order to a multiple of
+a slowly growing integer. We write the requested order as $h+k$,
+where $h$ is available, and use $k$ disjoint signed cycles on
+the coordinates. A border of $k$ rows and columns gives a triangular
+system with one tiny diagonal entry per cycle. It is essential to
+use the off-diagonal entries too. We select rows which transfer
+a large response from one cycle to the next and vanish on every
+later cycle. The product of these gains compensates for the cost of
+the border. For binary entries one final change of variables both
+clears the halves in the matrix and amplifies one inverse entry.
+For row sums we also need a large first response. We arrange the
+first cycle so a dense row reads a tiny value on its own forcing
+and has large absolute sum after multiplication by the core inverse.
+
+The order assertion in this paper uses the polynomial-width bound
+in Kolpakov's preprint \cite{kol}. We isolate the precise input in
+Section~\ref{sec:width}. The rest of the construction does not rely
+on the arithmetic used to obtain it. The selection argument is an
+existence proof. We give exact finite examples in Section~\ref{sec:check}.
+
+\input{width}
+\input{binary}
+\input{integer}
+\input{tails}
+\input{rows}
+\input{gate}
+\input{finite-products}
+\input{circuit}
+\input{exact}
+\input{low}
+\input{products}
+\input{applications}
+\appendix
+\input{packet}
+\input{comparison}
+\input{references}
+\end{document}

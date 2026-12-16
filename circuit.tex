@@ -1,0 +1,87 @@
+
+\section{Positive denominators and primitive relations}\label{sec:positive}
+Let $E(n)$ be the largest least common denominator of a strictly
+positive solution of $Dx=\ones$ for a nonsingular binary matrix
+of order at most $n$. For an alphabet $\mathcal A$, write
+$C_{\mathcal A}(s)$ for the greatest absolute sum of the entries
+of a primitive integer vector spanning the kernel of a full row
+rank $s$ by $s+1$ matrix over $\mathcal A$. We permit zero
+coordinates in this vector. Its support is a circuit, meaning
+a minimally dependent set of columns.
+
+\begin{theorem}\label{circuits}
+For every $n$ we have $C_\pm(n)=2E(n)$. As $n,s\to\infty$,
+\begin{align*}
+ \log E(n)&=\Phi(n)+\tfrac12\log n+o(\log n),\\
+ \log C_{01}(s)&=\Phi(s)+\log s+o(\log s),\\
+ \log C_\pm(s)&=\Phi(s)+\tfrac12\log s+o(\log s),\\
+ \log C_{[r]}(s)&=s\log(r\sqrt s)+\tfrac12\log s+o(\log s).
+\end{align*}
+The last estimate is uniform for integer $r\ge1$.
+For every sufficiently large $n$, the number $E(n)$ first occurs
+at order $n$, and an indecomposable regular multihypergraph on
+$n$ vertices attains degree $E(n)$.
+\end{theorem}
+
+\begin{proof}
+The denominator divides $|\det D|$, so the first upper bound follows
+from the binary determinant bound. Take a binary matrix $B$ of
+order $n$ with maximizing inverse row $j$. Delete column $j$ of
+$B$ and transpose to obtain a full rank $(n-1)$ by $n$ matrix
+$A$. Let $c$ be a primitive vector spanning its kernel.
+Then $c^\top B$ is an integer multiple, necessarily nonzero, of
+$e_j^\top$. Thus $\norm c_1\ge L_{01}(n)$. Orient $c$ so
+$d=-\sum_{c_i<0}c_i\ge\norm c_1/2$. Complement the columns
+of $A$ with $c_i<0$ and append the indicator of those columns
+as the last row to obtain $D$, as in the complementation argument
+of \cite[Section 3.5]{av}. Subtracting the last row from every
+other row gives $A$ with the selected columns negated, whose
+kernel is spanned by $|c|$. The last row has product $d>0$ with
+$|c|$. Thus $D$ is nonsingular and $D^{-1}\ones=|c|/d$,
+of least common denominator $d$ by primitivity. If this vector
+has zero coordinates, delete their columns and restrict to a row
+basis. This proves the first estimate. It implies
+$E(n)/E(n-1)\ge n^{1/2-o(1)}$, so no restriction is needed for
+large $n$ to witness the maximum.
+For a matrix realizing the maximum, repeat each column the
+corresponding number of times in $E(n)D^{-1}\ones$. This gives
+a regular multihypergraph of degree $E(n)$ on the rows.
+Any regular submultiset of positive degree $q$ has multiplicities
+$qD^{-1}\ones$, forcing $E(n)\mid q$.
+
+The vector $c$ already gives the binary circuit lower bound
+at $s=n-1$. The sign matrix
+\[
+      \begin{pmatrix}\ones^\top&1\\
+         \ones\ones^\top-2A&\ones\end{pmatrix}
+\]
+has rank $n$, with primitive kernel vector $(c,-\ones^\top c)$.
+Conversely every full rank sign matrix of this size reduces
+to the displayed form by switching row and column signs to
+make the top row and last column all ones. Its kernel vector
+has absolute sum $2d$ after orienting $c$ as above, so
+$C_\pm(n)\le2E(n)$. For the reverse inequality pad a maximizing
+$D$ by an identity to order $n$ and take $a=dD^{-1}\ones$
+with $d=E(n)$. Now $a$ is primitive since a common factor
+would divide $d$. The matrix
+$[\,\ones\ones^\top-2D\mid\ones\,]$ has rank $n$ and primitive
+kernel generator $(a,2d-\ones^\top a)$, of absolute sum at least
+$2d$. This proves the equality and the sign estimate.
+The same deletion
+and transpose argument with \eqref{introw} gives the integer
+lower bound at $s=n-1$.
+
+For the sign upper bound, take signed maximal minors, divide
+by their gcd, and expand along an appended row of signs aligned
+with the minors. The result is bounded by
+$(s+1)^{(s+1)/2}/2^{s-1}$ since each maximal minor is divisible
+by $2^{s-1}$. For the binary bound use the same expansion,
+expressing its last row as a difference of two binary rows.
+This gives at most $2(s+2)^{(s+2)/2}/2^{s+1}$.
+For the integer case the added sign row has norm $\sqrt{s+1}$,
+so Hadamard bounds the result by $r^s(s+1)^{(s+1)/2}$.
+\end{proof}
+The circuit result restricts the space of relations to dimension
+one. The upper bounds here do not apply directly to every
+indecomposable regular hypergraph or every minimal zero-sum
+sequence.

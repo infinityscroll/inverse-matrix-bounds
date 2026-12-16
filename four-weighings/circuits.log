@@ -1,0 +1,13 @@
+largest full-support circuit length 30
+unoriented supports counted by coefficient profile [((2, 5, 6, 8, 9), 192), ((4, 5, 6, 7, 8), 192)]
+longest unit circuit 28 example (index, count) ((0, 1), (5, 10), (73, 8), (69, 6), (24, 3))
+indices [0, 25, 59, 69, 74] counts [7, 8, 6, 4, 5] signed minors [7, 8, 6, 4, 5]
+-1  0  1 -1  1
+-1  1  0  1 -1
+-1  1 -1  0  1
+-1 -1  1  1  1
+indices [0, 25, 59, 69, 73] counts [6, 9, 8, 2, 5] signed minors [6, 9, 8, 2, 5]
+-1  0  1 -1  0
+-1  1  0  1 -1
+-1  1 -1  0  1
+-1 -1  1  1  1

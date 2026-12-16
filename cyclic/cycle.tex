@@ -1,0 +1,241 @@
+\section{A cycle from a polynomial matrix}\label{sec:cycle}
+
+Throughout the construction $a\ge1$, $d\ge2$ is even, and there are
+$d$ by $d$ sign matrices $T_1,\ldots,T_a$ such that
+\begin{equation}\label{eq:poly}
+ P(x)=\sum_{j=1}^a T_jx^j,\qquad P(x^{-1})^\top P(x)=daI_d.
+\end{equation}
+This is a Laurent polynomial identity, before any choice of a root
+of unity. Write
+\[
+ D=da,\qquad N=2a+2,\qquad L=dN,\qquad h=2L,\qquad Z=D^L-1.
+\]
+The following is the finite part of the construction.
+
+\begin{theorem}\label{thm:finite}
+Under \eqref{eq:poly} the following matrices exist.
+\begin{enumerate}
+\item A sign matrix of size $h\times(h+1)$ has greatest common
+divisor of maximal minors $2^{h-1}$ and a maximal minor of magnitude
+$2^h Z$. There is a binary matrix of this size with a row of ones,
+gcd of maximal minors one and a maximal minor of magnitude $2Z$.
+\item A binary matrix of order $h+6$ has absolute determinant four
+and an inverse entry of magnitude $Z/2$.
+\item For every positive integer $r$ put $Z_r=(4r^2D)^L-1$.
+An integer matrix of order $h+1$ with entries in $[-r,r]$ has absolute
+determinant one and an inverse entry of magnitude $Z_r$.
+\end{enumerate}
+All constructions are explicit given the coefficients of $P$.
+\end{theorem}
+
+\subsection{The common permutation and the two shifts}
+
+Use coordinates $(t,i)$ with $t\in\mathbb Z/N\mathbb Z$ and
+$1\le i\le d$. Let $S$ be the shift $(Sv)_t=v_{t-1}$ on $d$-vectors
+$v_t$, and set
+\[
+ (Tv)_t=\sum_{j=1}^a T_jv_{t-j},\qquad V=S^{-1}T^\top .
+\]
+By \eqref{eq:poly}, $VT=DS^{-1}$. The shifts of $T$ are $1,\ldots,a$.
+Those of $V$ are $-2,\ldots,-a-1$. Each of these $2a$ shifts occurs
+once, leaving just $0$ and $-1$.
+
+Let $R$ be the matrix of $e_i\mapsto e_{i+1}$, with $e_{d+1}=e_1$.
+Write $E$ for the block diagonal matrix with $E_0=-R$ and $E_t=I_d$
+at all other times. For a scalar $b$ consider
+\[
+                   E_t v_t-bv_{t+1}=f_t .
+\]
+Substitution from $t=N-1$ down to $1$ reduces this system to
+\begin{equation}\label{eq:close}
+             (-R-b^NI_d)v_0=\sum_{t=0}^{N-1}b^t f_t.
+\end{equation}
+All eliminated pivots are identities. The determinant of $-R-zI_d$
+is $z^d-1$ since $d$ is even. In fact, for the row
+$\lambda(z)=(1,-z,z^2,\ldots,(-z)^{d-1})$,
+\begin{equation}\label{eq:entry}
+            \lambda(z)(-R-zI_d)=(z^d-1)e_d^\top.
+\end{equation}
+The same calculation works for any number of times. In particular,
+if $f_0=e_1$ and all other $f_t$ vanish, then $(b^{L}-1)v_{0,d}=1$.
+The permutation at zero is essential. Without it the elimination
+would leave $d$ independent cycles, giving a large determinant but
+only small denominators in each component.
+
+\subsection{The integer interval}
+
+Write $U=\left(\begin{smallmatrix}I&I\\ I&-I\end{smallmatrix}\right)$
+with blocks of order $L$, so $U^2=2I_h$. For the third part of
+Theorem~\ref{thm:finite}, let
+\[
+ C=U\begin{pmatrix} E/2&rET\\ rV&E/2\end{pmatrix}U .
+\]
+At shift zero the two half-integral blocks give $\operatorname{diag}(E,E)$.
+At shift $-1$ the matrix vanishes. Every other entry is $\pm r$ by
+disjointness of the shifts. Eliminating the upper left block leaves
+$(E-4r^2DS^{-1})/2$. The powers of two cancel those from
+$(\det U)^2=2^h$, and \eqref{eq:close} gives $|\det C|=Z_r$.
+
+Let $p,e$ be the coordinate vectors at $(0,1)$ and $(0,d)$,
+respectively, and put $g=U(0,p)^\top$, using paired blocks for
+column vectors. Solving $(E-4r^2DS^{-1})v=p$ gives
+\[
+ C^{-1}g=U\binom{-2rTv}{v},\qquad e^\top v=1/Z_r .
+\]
+Use the row
+\[
+     q^\top=\big(e^\top+r e^\top T,\ -r e^\top T\big).
+\]
+Its entries belong to $[-r,r]$ because $T$ has no shift zero.
+Then $q^\top C^{-1}g=e^\top v$. The matrix
+$\left(\begin{smallmatrix}C&g\\q^\top&0\end{smallmatrix}\right)$
+has absolute determinant one, with lower right inverse entry $-Z_r$.
+This proves part~3. Deleting the last row also gives an $h$ by
+$h+1$ matrix with gcd of maximal minors one and a minor of size $Z_r$.
+
+\subsection{Filling the missing entries with signs}
+
+For the first two parts we need every entry to be a sign before
+converting to binary. Let $Q_{ij}=\operatorname{sgn}(j-i)$, with
+zero diagonal, and put
+\[
+       u=(1,-1,\ldots,1,-1)^\top,\qquad W=u\ones^\top .
+\]
+The inverse of $Q$ has entries $(-1)^{i+j}Q_{ij}$.
+Indeed, with $J_u=\operatorname{diag}(u)$ we have $QJ_uQ=J_u$.
+The diagonal entry at $i$ is $-\sum_{k\ne i}u_k=u_i$.
+For $i<j$ the entry is $u_i+u_j+2\sum_{i<k<j}u_k=0$ by alternation,
+and the matrix is symmetric. Thus both $Q$ and $Q^{-1}$ have signs
+off the diagonal and vanish on it. Since $Qu=-\ones$ and $Q$ is skew,
+\[
+ W^2=0,\qquad QWQ^{-1}=-W^\top,\qquad Q^{-1}\ones=-u.
+\]
+
+Write $\mathcal Q$ for the time-diagonal matrix with blocks $Q$ at
+even times and $Q^{-1}$ at odd times. In $\mathcal W$ use $W$
+at even times and $W^\top$ at odd times. Form
+\begin{equation}\label{eq:M}
+ M=\begin{pmatrix}
+     E&ET\\ V&\mathcal Q E+S^{-1}\mathcal W
+    \end{pmatrix},\qquad H=UMU .
+\end{equation}
+At each position in the $L$ by $L$ blocks there is precisely one
+nonzero entry across the four blocks, and this entry is a sign.
+For shift zero this uses the complementary supports of $E_t$ and
+$\mathcal Q_t E_t$. At shift $-1$ it uses the full support of
+$\mathcal W_{t+1}$. Hence $H$ is a sign matrix.
+
+Solve $M(y,v)^\top=(0,\beta)^\top$. Elimination gives $y=-Tv$ and
+\begin{equation}\label{eq:raw}
+       \mathcal Q_t E_t v_t-(DI-\mathcal W_{t+1})v_{t+1}
+                 =\beta_t .
+\end{equation}
+The odd equations have unimodular pivot $Q^{-1}$. Substitute each
+one into the preceding even equation and multiply on the left by
+$Q^{-1}$. Since $Q^{-1}(DI-W^\top)Q=DI+W$ and
+$(DI+W)(DI-W)=D^2I$, this gives, with $m=N/2$,
+\begin{equation}\label{eq:pair}
+      E_{2t}v_{2t}-D^2v_{2t+2}
+        =Q^{-1}\beta_{2t}+(DI+W)\beta_{2t+1}=:f_t,\quad 0\le t<m.
+\end{equation}
+This is \eqref{eq:close} with $m$ times and multiplier $D^2$. Thus
+\begin{equation}\label{eq:Z}
+ |\det M|=Z,\qquad |\det H|=2^h Z,\qquad
+ Z v_{0,d}=\lambda(D^N)\sum_{t=0}^{m-1}D^{2t} f_t .
+\end{equation}
+
+\subsection{One sign column makes the maximal minors primitive}
+
+Use the column $g=U(0,\beta)^\top$ where
+\[
+  \beta_{2t}=-\ones-2[\,t=0\,]Qe_1,\qquad
+  \beta_{2t+1}=u .
+\]
+Here $[\,t=0\,]$ is the indicator of $t=0$. The first column of
+$Q$ is $(0,-1,\ldots,-1)^\top$, so $g$ is a sign column.
+In \eqref{eq:pair} the right hand side is
+$(D+1)u-2[\,t=0\,]e_1$, as $Wu=0$. Since
+$\lambda(z)u=\sum_{i=0}^{d-1}z^i$, equation~\eqref{eq:Z} gives
+\begin{equation}\label{eq:F}
+ Z v_{0,d}
+       = (D+1)\sum_{i=0}^{d-1}D^{Ni}\sum_{t=0}^{m-1}D^{2t}-2
+       = \sum_{j=0}^{L-1}D^j-2=:F .
+\end{equation}
+In particular $F$ is odd and $Z=(D-1)(F+2)$. As
+$L=2(D+d)$,
+\[
+ \gcd(F,Z)=\gcd(F,D-1)=\gcd(L-2,D-1)=\gcd(2d,D-1)=1 .
+\]
+
+Every maximal minor of $[H\mid g]$ is divisible by $2^{h-1}$ by
+row subtraction. Dividing the minor of $H$ by this factor gives
+$\pm2Z$. By Cramer's rule the other divided minors, up to individual
+signs, are the entries of
+\[
+                2Z H^{-1}g= Z U\binom{y}{v}.
+\]
+All these integers are odd. Indeed, $M$ is invertible modulo two,
+and the solution of $M(y,v)^\top=(0,\beta)^\top$ modulo two is
+$y=0$, $v=\ones$. Each block of $T$ at a nonzero shift in its
+support and each $\mathcal W_t$ kills $\ones$ modulo two, while
+$\mathcal Q_t E_t\ones\equiv\ones$ since $d$ is even.
+Two entries of the displayed vector have difference $2F$.
+Their common divisors with $2Z$ are therefore trivial. Finally change
+column signs to make the first row all ones, keep that row and replace
+each other row by half the first row minus half that other row. The
+result is binary and all magnitudes of maximal minors are divided by
+$2^{h-1}$. This proves part~1.
+
+\subsection{An inverse entry with six additional rows}
+
+Keep the same $H$. Use a different column
+$g=U(0,\beta)^\top$, now with $\beta_0=Qe_1$ and $\beta_t=0$ for
+$t\ne0$. Let $e$ be the coordinate at $(0,d)$ in $\mathbb R^L$ and
+put $q^\top=(0,e^\top)U$. Both $q$ and $g$ have entries in
+$\{-1,0,1\}$. Equation~\eqref{eq:Z} gives
+\[
+                 q^\top H^{-1}g=1/Z.
+\]
+Write $J$ for the all-ones matrix of order $h$ and consider the
+following matrix with column groups $x,t,s$, respectively,
+\begin{equation}\label{eq:border}
+        \begin{pmatrix}
+        (J-H)/2&g&\ones\\
+        \ones^\top&0&2\\
+        q^\top&0&0
+        \end{pmatrix}.
+\end{equation}
+Eliminating the pivot $2$ leaves $-H/2$ as the upper left block.
+It has absolute determinant $Z$. The remaining scalar Schur complement
+is $2/Z$, so the absolute determinant in \eqref{eq:border} is $4$.
+Deleting the last row and column $t$ gives a minor of magnitude $2Z$.
+
+For a binary realization use four further variables
+$s_-=-s$, $s_+=-s_-$, $t_-=-t$ and $x_-=-x_{L+d}$, each defined by
+one row with two ones. Replace $2s$ by $s+s_+$, replace each $-t$
+by $t_-$ in the top group of equations, and write the last equation
+as $x_d+x_-=0$. Eliminating the four variables has unit determinant
+and recovers \eqref{eq:border}. This also preserves the specified
+minor, since its deletion retains all four unit pivots. Thus the
+entry of the inverse in row $t$ and the column corresponding to that
+last equation has magnitude $Z/2$. This completes the proof of
+Theorem~\ref{thm:finite}.
+
+\paragraph{Example.}
+Start with the pair $(1),(1)$ of sign sequences and iterate
+$(A,B)\mapsto(AB,A(-B))$, where juxtaposition denotes concatenation.
+After five steps the length is $32$. In polynomial notation this
+recursion doubles $|A(x)|^2+|B(x)|^2$ on the unit circle at each
+step. With $\widetilde A,\widetilde B$ denoting the reversed
+polynomials of the same length,
+\[
+              P(x)=x\begin{pmatrix}
+                     A(x)& B(x)\\
+                     -\widetilde B(x)&\widetilde A(x)
+                     \end{pmatrix}
+\]
+satisfies \eqref{eq:poly} with $d=2$. Here $D=64$, $h=264$ and
+$Z=2^{792}-1$. The binary matrix of order $270$ has absolute determinant
+four and a specified inverse entry of magnitude $(2^{792}-1)/2$.
+The ternary matrix of order $265$ has absolute determinant one and
+an inverse entry of magnitude $2^{1056}-1$.

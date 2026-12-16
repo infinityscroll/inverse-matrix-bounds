@@ -1,0 +1,185 @@
+\section{Products for regular hypergraphs and coin weighing}
+\label{sec:products}
+Let $D(n)$ be the largest common vertex degree of a regular
+multihypergraph on $n$ vertices with no nonempty proper regular
+submultiset of edges. Edges are nonempty. Let $m(n)$ be the
+largest number of coins for which $n$ balance weighings can
+decide equality of the weights when their possible values
+are generic. Here generic means that the only integral relation
+among distinct values whose coefficients sum to zero is trivial.
+These are the other two functions in \cite[Section 4]{av}.
+
+\begin{theorem}\label{products}
+For all positive $a,b$ of sufficiently large sum,
+\[
+                   D(a+b)\ge D(a)D(b).
+\]
+The same holds with $m$ in place of $D$ if $\min(a,b)\ne4$.
+For either function the inequality is strict if $\min(a,b)\ge5$
+and $a+b$ is sufficiently large.
+\end{theorem}
+
+\begin{proof}
+A nonempty list summing to zero without a nonempty proper zero-sum
+sublist is called an atom. By the correspondence in \cite{kv},
+$m(n)$ is the largest length of an atom in $\{-1,0,1\}^n$.
+Indeed its columns specify, for each coin, which pan or neither
+pan is used in every weighing. Zero sum gives equal counts and
+genericity forces every weight class to sum separately to zero
+if all comparisons balance. Conversely, follow the all-equal
+branch of any correct strategy and retain only comparisons
+using equal counts. A proper nonempty zero sum could be given
+a second sufficiently close weight without changing any outcomes,
+including the discarded comparisons. The two values are generic.
+Pad by zero rows if necessary.
+
+We will use the comparison theorem proved in
+Appendix~\ref{app:comparison}. For an integer matrix of rank $d>0$
+with greatest absolute maximal minor $\Delta_0$ after selecting
+independent rows, each nonnegative integral atom in its kernel
+is a nonnegative combination of primitive nonnegative circuits
+of total coefficient at most $O((d+\log\Delta_0)^2)$.
+An atom here is the vector of occurrence counts of a list.
+Rank zero requires only the one-element case.
+The weight of any nonnegative linear functional on such an atom
+is therefore at most this factor times its circuit maximum.
+
+For $m(n)$ take all ternary columns and the length functional.
+Circuits arise by restricting to a row basis on their support.
+If the rank there is $s\le n$, the length is at most
+$(s+1)^{(s+1)/2}$ by the last upper bound in the proof of
+Theorem~\ref{circuits}. Conversely we may switch column
+signs freely to obtain a positive circuit on its support, which
+is an atom by primitivity and one-dimensional nullity.
+Thus $m(n)\ge C_{[1]}(n)$.
+
+For $D(n)$ map an incidence column $v$ to $(v_i-v_n)_{i<n}$.
+Zero sum means regularity, and common degree is the sum
+of the original last coordinates, with multiplicity.
+On a positive circuit the original columns are independent.
+Indeed the mapped kernel on the support is a line whose
+generator gives strictly positive degree. Restrict the original
+columns to a row basis, giving a square binary matrix $B$ of
+some order $s\le n$. If $c$ gives the primitive multiplicities,
+then $Bc=b\ones$ for a positive integer $b$. By primitivity the
+least denominator of $B^{-1}\ones$ is $b$, so $b\le E(n)$.
+Conversely $D(n)\ge E(n)$ by Theorem~\ref{circuits} and row
+duplication if needed.
+
+Both matrices in the comparison have $d\le n$ and
+$\log\Delta_0=O(n\log(2n))$ by Hadamard. In particular for
+$(f,\delta)=(m,0)$ or $(D,1)$ and
+$T_\delta(n)=\tfrac12(n+1)\log n-\delta n$ we obtain
+\[
+ T_\delta(n)-o(\log n)\le\log f(n)
+ \le T_\delta(n)+2\log n+O(\log\log(4n)).
+\]
+At $N=a+b$, $s=\min(a,b)\ge5$, the logarithm of the ratio is
+at least
+\[
+ \tfrac12s\log(N/s)-\tfrac52\log s-2\log N-o(\log N).
+\]
+The displayed main terms are concave on $[5,N/2]$ in $s$.
+At $5$ they are $\tfrac12\log N-O(1)$, and at $N/2$ they
+are $N/4-O(\log N)$. This proves the strict assertion.
+
+\paragraph{Small hypergraphs.}
+We have $D(1),\ldots,D(4)=1,1,2,3$, respectively. For the upper
+bounds first merge any two disjoint edges into their union.
+This preserves degree and a proper regular selection would lift,
+so we can assume that edges meet pairwise. A full edge must
+occur alone. With a singleton every edge contains its vertex
+and equality of degrees forces every edge to be full.
+On three vertices the only remaining possibility uses the
+three pairs with the same multiplicity, hence once each.
+On four vertices complement all edges. Complements preserve
+regular selections. We obtain a regular list of degree $p$
+of singletons and pairwise intersecting pairs. If all pairs
+share a vertex, including the empty family, there are at most
+$p$ pairs. Distribute them one to a layer in $p$ layers and
+fill uncovered vertices with their singletons. Thus $p=1$ and
+the original degree is at most three. Otherwise the distinct
+pairs form a triangle, and there are $p$ singletons at the
+fourth vertex. A triangle singleton would form a proper regular
+selection with its opposite pair and a fourth-vertex singleton.
+Hence the three pair multiplicities all equal $p/2$, forcing
+$p=2$ and original degree $5-2=3$. The full edge realizes
+the first two values and $J-I$ realizes the others, with $J$
+the all-ones matrix.
+
+In general suppose a nonsingular binary matrix $B$ of order $s$
+has $Bw=b\ones$ with integral $w>0$ and $w_j=1$. Given an
+indecomposable regular list of degree $a$ on $n$ vertices,
+choose an old row. Add $s$ new rows, putting column $B_j$
+on every old column marked by a one in the chosen row, and
+zero elsewhere. Append $aw_i$ copies of $B_i$ for $i\ne j$
+on these new rows. Select a row $r$ with $B_{rj}=1$ and give
+each appended column of type $i$ the common bit $B_{ri}$ on
+all old rows. The new degrees are $ab$, and the old ones are
+$a+a(b-1)=ab$. A regular selection must take all or none of
+the original list since the appended columns are constant
+on the old rows. On the new rows the multiplicities must be
+proportional to $w$ by nonsingularity. The $j$th multiplicity
+is zero or $a$, forcing none or all of the appended columns
+as well. This proves $D(n+s)\ge bD(n)$. Use $J-I$ for
+$s=3,4$ and duplicate rows for $s=1,2$.
+
+\paragraph{Small weighing problems.}
+The first three values of $m$ are $2,4,10$. For clarity,
+we include a small exhaustive check below. Each maximum is
+attained by a positive circuit with a coordinate one. In
+dimension one take opposite signs. In dimensions two and three,
+respectively, use the columns and multiplicities
+\[
+ \begin{pmatrix}-1&1&0\\-1&-1&1\end{pmatrix},
+ \ (1,1,2),\qquad
+ \begin{pmatrix}-1&1&1&0\\-1&0&-1&1\\-1&-1&1&1\end{pmatrix},
+ \ (3,2,1,4).
+\]
+For such a circuit with multiplicity vector $c$, $c_j=1$,
+replace its $j$th column by a copy for each member of an old
+atom of length $l$, writing that member on the old coordinates.
+Take $lc_i$ copies for $i\ne j$, with zeros on the old coordinates.
+The resulting list sums to zero. A zero-sum selection takes none
+or all of the old atom and its new multiplicities are proportional
+to $c$, forcing the empty or full list. This completes the product
+argument.
+\end{proof}
+
+\paragraph{Checking the first three values.}
+Here is a reproducible finite verification used for the small
+weighing cases. Ignore the zero vector, which only gives length
+one. Contract two occurrences whose sum is ternary, except
+for opposite pairs which form a whole atom by themselves.
+The contracted atom remains an atom since any proper zero
+sum would lift. Suppose no contraction is possible and a site has support at
+most two. Its dot product with any other site is nonnegative,
+since the two must share a common nonzero sign. Its dot product
+with itself is positive, a contradiction. Thus only in dimension
+three is a terminal list possible, and all its sites have full
+support. Use at most one site from each antipodal pair.
+The four representatives with sign product one form a tetrahedron
+with sole dependence generated by $(1,1,1,1)$. Switching signs
+can preserve a positive dependence only by switching none or all.
+This gives exactly two terminal lists, both of length four.
+
+Start with opposite pairs and the stated terminal lists. From
+$U\cup\{z\}$ split $z$ into any $a+b=z$ in the nonzero alphabet.
+The new list is an atom exactly when no sublist of $U$ sums to
+$-a$. Indeed a proper zero sum must contain precisely one of
+$a,b$, and we can take its complement if necessary. Compute the
+set of sums starting at $\{0\}$ and taking the union with its
+translate by each successive member of $U$. Retain each sorted
+list once. The counts for lengths starting at two and ending at
+the first empty level after all starting lists are
+\[
+\begin{array}{c|rrrrrrrrrr}
+s & 2&3&4&5&6&7&8&9&10&11\\\hline
+1&1&0\\
+2&4&4&4&0\\
+3&13&44&172&404&680&560&336&104&48&0
+\end{array}
+\]
+Every longer list could be contracted down through the empty
+level, so the check is exhaustive. The program \texttt{small.py}
+reproduces the counts.

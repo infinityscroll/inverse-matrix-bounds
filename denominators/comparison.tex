@@ -1,0 +1,260 @@
+\section{A bound on the sum of circuit coefficients}
+
+Let $A$ be an integral $d\times n$ matrix, $d\ge1$, with columns
+$a_j$ of entries bounded in absolute value by $B\ge1$. A nonzero
+$g\in\mathbb Z^n_{\ge0}$ with $Ag=0$ is irreducible if the only
+integral $0\le x\le g$ with $Ax=0$ are $0,g$. A nonnegative circuit is a
+nonnegative primitive integral kernel vector of minimal nonempty support.
+By reversing column signs the statements below apply to arbitrary
+orthants, hence to all Graver basis elements. Here a Graver element is a nonzero integer kernel vector minimal in absolute coordinates inside its closed orthant. A conformal decomposition uses only directions in that orthant, vanishing wherever the vector vanishes. Every nonnegative kernel vector has a decomposition into nonnegative circuits, since a nonnegative kernel ray is extreme exactly when its support is minimal. Indeed, higher nullity on the support permits two-sided perturbations.
+
+\begin{theorem}\label{thm:fourier-flat}
+For every decomposition of an irreducible $g$ as
+$g=\sum_{i\in I}\alpha_i c_i$ into nonnegative circuits with
+$\alpha_i>0$, $I$ finite, one has
+\[
+  \sum_i\alpha_i=O\big((d\log(2dB))^4\big).
+\]
+In particular, in any norm the largest Graver basis element has norm
+at most $O((d\log(2dB))^4)$ times the largest circuit norm. Both maxima are zero for trivial kernel.
+\end{theorem}
+
+\begin{proof}
+Write $N=\|g\|_1$. For later use, $N\le N_0$ where
+\[
+ N_0=(2B+1)^d (d+1)(\sqrt d B)^d.
+\]
+Indeed, merging identical columns and summing their multiplicities
+preserves irreducibility, since submultiplicities can be distributed
+back. The resulting nonnegative real kernel cone has a decomposition
+of the merged vector into at most $(2B+1)^d$ circuit rays by conic
+Carath\'eodory. An irreducible vector dominates no such primitive
+ray vector unless equal to it. Each ray vector has $\ell_1$ norm at
+most $(d+1)(\sqrt d B)^d$ by the cofactor formula on independent
+rows and Hadamard's inequality. This proves the bound, including
+zero columns.
+
+Call a family of columns dissociated if there is no nonzero
+$\{-1,0,1\}$-relation among them. Every such family has size at most
+\[
+ L=\lceil 16d\log_2(2dB)\rceil,
+\]
+since all subset sums of $k$ such columns are distinct, giving
+$2^k\le(2kB+1)^d$. For instance, at $k=16d s$ with
+$s=\log_2(2dB)\ge1$ we have $2kB+1\le 2^{6+2s}<2^{k/d}$,
+and $2^{k/d}/(2kB+1)$ is increasing thereafter.
+Every column in a family is a $\{-1,0,1\}$-combination of any
+inclusion-maximal dissociated subfamily, by maximality. Indeed, any relation introduced by adding an unchosen column must use it with coefficient $1$ or $-1$.
+
+Set $H=d\log(2dB)$ and
+\[
+ R=\lceil 10^5 H\rceil,\qquad
+ \varepsilon=\frac1{1000(R+L)},\qquad
+ T=100d\log(100dBN_0).
+\]
+All logarithms without subscripts are natural. We will use
+$F(L)=O(L^2)$ bounding the lattice width of a convex body containing
+no lattice point in a lattice of rank at most $L$, in the real span
+of the lattice. This is the classical flatness theorem
+(see e.g.\ \cite[Theorem 65]{flat}). For that formulation a missing lattice point in a translate implies covering radius at least one. The minimum dual norm for the polar of the difference body is the minimum width, and $O(L\log^4(2L))=O(L^2)$. Width is measured by nonzero linear functionals
+integer-valued on that lattice.
+
+Throughout, retain a subset $J\subseteq I$ and put
+\[
+ t=\sum_{i\in J}\alpha_i c_i,\qquad S=\{j:t_j>0\},\qquad
+ K(t)=\left\{\theta\in[-1/2,1/2]^d:
+ \sum_j t_j\|\theta^Ta_j\|_{\mathbb R/\mathbb Z}^2\le R\right\},
+\]
+where $\|\cdot\|_{\mathbb R/\mathbb Z}$ is distance to the nearest
+integer. Initially $J=I$. Operations only remove rays, so both $t$
+and $S$ decrease. We first describe two types of removal and bound
+their total cost, measured by the sum of deleted $\alpha_i$. Use the first operation whenever possible, then test the second, returning to the first after each deletion. Stop if no operation applies. Each operation strictly decreases the finite set of rays.
+
+\paragraph{First removal.}
+If some $j\in S$ has $\|\theta^Ta_j\|_{\mathbb R/\mathbb Z}>\varepsilon$
+for some $\theta\in K(t)$, record $(j,\theta,w)$ with $w=t_j$ and
+delete all rays with $(c_i)_j>0$. This costs at most $w$ by integrality.
+
+Over the entire procedure, even with other removals interleaved,
+the sum $W_0$ of recorded weights is $O(H^4)$. Here is a direct
+entropy argument. Renumber the recorded indices $1,\ldots,k$ in the
+order in which they were recorded, and denote their witnesses and
+weights by $\theta_j,w_j$. The indices are distinct, and later weights
+are bounded by the corresponding coordinates of $t$ when $j$ was
+recorded. Consequently
+\[
+ \|\theta_j^T a_j\|_{\mathbb R/\mathbb Z}>\varepsilon,\qquad
+ \sum_{i\ge j}w_i\|\theta_j^Ta_i\|_{\mathbb R/\mathbb Z}^2\le R.
+\]
+Take independent Poisson variables $U_j$ of means $w_j/R$ and set
+$Y_j=\sum_{i\ge j} U_i a_i$, with $Y_{k+1}=0$. Write $h$ for discrete
+entropy in nats. For $Z=\exp(2\pi\mathrm i\theta_j^T Y_j)$, one has
+\[
+ h(Y_j)-h(Y_{j+1})=I(U_j;Y_j)
+ \ge\tfrac12\mathbb E\left|
+       \mathbb E[Z\mid U_j]-\mathbb E Z\right|^2.
+\]
+The equality follows by conditioning on $U_j$ and translating. The
+inequality follows by applying Pinsker's inequality to each conditional
+law of $Y_j$ against its marginal, since the difference of expectations
+of a complex function bounded by one is at most twice total variation. To see the constant directly, group the two laws into the set on which the first dominates the second and its complement. By the log-sum inequality this cannot increase relative entropy. The binary relative entropy in its first parameter has minimum zero at the second parameter and second derivative at least four. This gives twice the squared total variation, with boundary cases by limits.
+
+By the Poisson characteristic function the squared difference averaged
+on the right equals
+\[
+ \exp\left(-4\sum_{i>j}\frac{w_i}R
+              \sin^2(\pi\theta_j^Ta_i)\right)
+ \left(1-\exp\left(-4\frac{w_j}R\sin^2(\pi\theta_j^Ta_j)\right)\right).
+\]
+The first factor is at least $e^{-4\pi^2}$, and the exponent magnitude
+in the second lies between $16(w_j/R)\varepsilon^2$ and $4\pi^2$.
+Hence the entropy increment is at least $c w_j\varepsilon^2/R$
+for an absolute $c>0$. Summing gives
+\[
+ cW_0\varepsilon^2/R\le h(Y_1)\le
+ d\big(\log2+1+\log(1+BW_0/R)\big).
+\]
+Indeed each coordinate has expected absolute value at most $BW_0/R$,
+and the entropy of a nonnegative integer of mean at most $s$ is at most
+$1+\log(1+s)$ by comparison with a geometric distribution of mean $s$.
+One extra bit encodes the sign. The same argument gives finiteness of
+all entropies used here. Since $R=O(H)$ and $\varepsilon^{-1}=O(H)$,
+the displayed estimate yields $W_0=O(H^4)$. Explicitly, putting
+$x=W_0/H^4$ gives $x\le C(1+\log(1+x))$ for an absolute $C$, because
+$d\log(2+BH^4)=O(H)$.
+
+\paragraph{Second removal.}
+When the first removal is inapplicable, every $\theta\in K(t)$ gives a
+row $w(\theta)$ on $S$ with entries $w_j(\theta)$ the nearest integer
+to $\theta^Ta_j$. Stack the distinct rows into a matrix $W$, which is
+finite as $\theta$ ranges over a bounded set. Consider
+\[
+ Z=\left\{\sum_{i\in J}\beta_i W c_i:
+                  \alpha_i/3\le\beta_i\le 2\alpha_i/3\right\}.
+\]
+Here and below restrict the vectors to $S$ when applying $W$.
+Put $V=\operatorname{span}_{\mathbb R}\{W c_i:i\in J\}$, and let
+$\Gamma=V\cap\mathbb Z^{\text{number of rows of }W}$.
+This is a full lattice in $V$, and $Z$ has interior relative to $V$.
+The rank of $W$ is at most $L$. Indeed, for any maximal dissociated
+subfamily of $S$, write each $a_j$ as a signed sum of that subfamily.
+The same representation holds for the columns of $W$, since the
+rounding errors on the two sides sum in magnitude to at most
+$(L+1)\varepsilon<1$.
+
+If $Z$ contains no lattice point, $V\ne\{0\}$. Flatness gives a
+linear functional $u$ on $V$, nonzero and integral on $\Gamma$, with
+\[
+ \tfrac13\sum_{i\in J}\alpha_i|u(Wc_i)|\le F(L).
+\]
+Extend it linearly to the ambient space. Record the row $uW$
+and delete all rays with $u(Wc_i)\ne0$, at cost at most $3F(L)$.
+At least one ray is deleted, and the recorded row annihilates every
+surviving ray.
+
+There are at most $L$ such removals. To prove this simultaneous rank
+bound, list the supports at these removals as
+$S_1\supseteq\cdots\supseteq S_m$. In reverse order choose a maximal
+dissociated subfamily $B_m$ of $S_m$, extend it to a maximal one
+$B_{m-1}$ of $S_{m-1}$, and continue to $B_1$. As each index $j$ first
+appears in this reverse traversal, fix its representation by a signed
+sum of the current chosen columns, using itself for a chosen index.
+Let $P$ be the resulting coefficient matrix with rows indexed by $B_1$
+and columns by $S_1$. Thus for $j\in S_k$ only rows $B_k$ are used.
+By the same rounding argument each row of $W$ at step $k$ extends to
+a row in the row span of $P$. So too does its recorded row $uW$.
+Choose one ray deleted at each second removal. Pairing the extended
+rows with these rays gives a triangular matrix with nonzero diagonal,
+because the rays deleted later survived every earlier step. Thus
+$m\le\operatorname{rank}P\le L$ as claimed.
+
+\paragraph{Fourier rounding at termination.}
+Suppose
+\[
+ \sum_{i\in I}\alpha_i> C_0 H^4+3L F(L)+3T.
+\]
+Here $C_0 H^4$ is the preceding bound on $W_0$. After all removals have terminated we have
+$\sum_{i\in J}\alpha_i>3T$ and $\|t\|_1>3T$.
+Choose $\beta_i$ as above yielding a lattice point of $Z$ and put
+$y=\sum_{i\in J}\beta_i c_i$. We have
+\[
+ Ay=0,\qquad Wy\in\mathbb Z^{\text{number of rows of }W},\qquad
+ t/3\le y\le 2t/3,\qquad t\le g .
+\]
+Independently for $j\in S$ let $X_j$ be binomial with $g_j$ trials
+and success probability $p_j=y_j/g_j$. Put $X_j=0$ elsewhere.
+Write $\phi(\theta)=\mathbb E\exp(2\pi\mathrm i\theta^TAX)$.
+Orthogonality gives
+$\mathbb P(AX=0)=\int_{[-1/2,1/2]^d}\operatorname{Re}\phi(\theta)\,d\theta$.
+
+Write $V(\theta)=\sum_j t_j\|\theta^Ta_j\|_{\mathbb R/\mathbb Z}^2$,
+and $K_s=\{\theta:V(\theta)\le s\}$ in the fundamental cube.
+For all $\theta$,
+\[
+ |\phi(\theta)|\le
+ \exp\left(-8\sum_{j\in S}g_jp_j(1-p_j)
+                    \|\theta^Ta_j\|_{\mathbb R/\mathbb Z}^2\right)
+ \le e^{-2V(\theta)/3},
+\]
+by $|1-p+pe^{2\pi\mathrm i z}|^2=1-4p(1-p)\sin^2(\pi z)$,
+$|\sin(\pi z)|\ge2\|z\|_{\mathbb R/\mathbb Z}$ and
+$g_jp_j(1-p_j)\ge t_j/9$.
+
+On $K(t)$ put $z_j=\theta^Ta_j-w_j(\theta)$, so $|z_j|\le\varepsilon$.
+Since $\sum_j y_jz_j=\theta^TAy-w(\theta)y$ is an integer,
+\[
+ \phi(\theta)=\prod_{j\in S}
+    \left(\mathbb E e^{2\pi\mathrm i z_j(U_j-p_j)}\right)^{g_j},
+\]
+where $U_j$ is Bernoulli of mean $p_j$. Each single-trial factor has
+real part at least $1/2$, and imaginary part in absolute value at
+most $(2\pi)^3 |z_j|^3 p_j/6$, by
+$|\sin x-x|\le |x|^3/6$ and $\mathbb E|U_j-p_j|^3\le p_j$.
+The sum of the absolute arguments with multiplicity is at most
+$84\sum_j y_j |z_j|^3\le84\varepsilon R<1$.
+Hence $\operatorname{Re}\phi\ge0$ throughout $K(t)$.
+
+On $K_1$ we have the stronger estimate
+$\operatorname{Re}\phi(\theta)\ge e^{-50}$. Indeed the real part of
+each centered single-trial factor is at least $1-2\pi^2 p_j z_j^2$ by
+$\cos x\ge1-x^2/2$. Using $\log(1-x)\ge-2x$ for $0\le x\le1/2$ gives
+$|\phi(\theta)|\ge e^{-4\pi^2}$ there, and the cosine of the total
+phase exceeds $1/2$.
+
+For $s\ge1$, the volumes satisfy
+\[
+ |K_s|\le \big((4dB+1)(1+4\sqrt s)\big)^d |K_1|.
+\]
+Indeed partition the fundamental cube into at most $(4dB+1)^d$ cells
+of side length at most $1/(4dB)$. Within a cell the linear map
+$U:\theta\mapsto (\sqrt{t_j}\theta^Ta_j)_j$ satisfies
+$\|U\theta-U\theta'\|_2^2=V(\theta-\theta')$, since no phase
+difference wraps. By the triangle inequality for distance modulo one,
+the image of $K_s$ in that cell has diameter at most $2\sqrt s$.
+A maximal $1$-separated subset has at most $(1+4\sqrt s)^d$ points,
+by packing disjoint balls of radius $1/2$ in the image subspace.
+Choosing one preimage per point covers the portion of $K_s$ in
+the cell by that many translates of $K_1$. Each difference of preimages stays inside the fundamental cube because the two preimages lie in the same cell.
+
+For $s\ge R$, one has
+$d\log((4dB+1)(1+4\sqrt{s+1}))\le s/3$, by the choice of $R$
+(at $R$ use $4dB+1\le5dB$, $1+4\sqrt{R+1}\le 2000\sqrt{H}$ and $H\le(2dB)^2$. For larger $s$ the left derivative is at most $d/(2(s+1))$). Hence
+\[
+ \int_{V>R}|\phi(\theta)|\,d\theta
+ \le \sum_{s=R}^\infty e^{-2s/3}|K_{s+1}|
+ \le |K_1|\sum_{s=R}^\infty e^{-s/3}<e^{-51}|K_1|.
+\]
+The central cube of radius $1/(100dBN_0)$ in maximum norm lies in
+$K_1$, since $\|t\|_1\le N_0$. Thus
+\[
+ \mathbb P(AX=0)\ge e^{-51}(50dBN_0)^{-d}>2e^{-T}.
+\]
+But $\mathbb P(X=0)\le e^{-\|y\|_1}\le e^{-T}$, and
+$\mathbb P(X=g)\le e^{-\|g-y\|_1}\le e^{-T}$ since $g-y\ge t/3$.
+Thus with positive probability $0\le X\le g$ is a proper nonzero
+kernel vector, a contradiction.
+
+Finally $L=O(H)$, $R=O(H)$, $T=O(H^2)$ and $F(L)=O(H^2)$.
+The upper bound on $\sum_i\alpha_i$ is therefore $O(H^4)$.
+The assertion for norms follows by first restoring each circuit to the original orthant and then applying the triangle inequality.
+\end{proof}

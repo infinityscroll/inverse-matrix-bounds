@@ -1,0 +1,141 @@
+\section{Integer matrices of determinant one}\label{integer}
+We prove the last part of Theorem~\ref{main}. A factor that depends
+on the radius $r$ is unacceptable in the final error. Scaling the
+border by $r$ would change the determinant. We use an integral
+matrix with integral inverse to put the required factor into each
+successive interaction without changing the diagonal.
+
+\subsection{Changing the shift}
+Keep $A$, the groups, $U,T,V$ of Section~\ref{binary}, with the
+following modifications to $P$ in $V$. In each group of length
+$\ell=\ell_i$, order the coordinates so that positions
+\[
+         0,\quad\ell-1,\quad\ell/4,\quad\ell/4-1,\quad
+                         3\ell/4,\quad 3\ell/4-1
+\]
+belong to one designated slice, possible since $8\mid d$. Here the
+list positions start at zero. We no longer need $P$ to preserve the
+slices. Let $P_i$ be the shift of \eqref{cycle} conjugated by a
+sign vector $z_i$ on group $i$. Fix its first and last signs to be
+positive. The other signs will be specified below. Again $P$ is
+the union of the $P_i$.
+Set
+\[
+ C=U\begin{pmatrix} I/2&rT\\ rV&I/2\end{pmatrix}U,\qquad
+ a=4r^2D,\qquad Z_i=1+a^{2\ell_i}.
+\]
+The three matrices $I,T,V$ have pairwise disjoint support. Thus $C$
+has integer entries of magnitude at most $r$. Eliminating the first
+half after distributing the factor two gives
+\[
+ |\det C|=\left|\det\left(I-a\begin{pmatrix}0&I\\P&0\end{pmatrix}\right)\right|
+         =\prod_i Z_i .
+\]
+For $g=U(0,0,f,0)^\top$, write $C^{-1}g=U(y_e,y_o,v_e,v_o)^\top$.
+Since $U^2=2I$,
+\begin{equation}\label{intsolve}
+ y_s=-2rA v_s\ (s=e,o),\qquad
+ v_e-a v_o=f,\quad v_o=a P v_e,\quad v_e=(I-a^2 P)^{-1}f.
+\end{equation}
+
+\subsection{An integral change of coordinates}
+Take $x+y\sqrt2=(17+12\sqrt2)^q$ with largest integer $q\ge0$
+such that $x+2y\le r$. Then
+\[
+ x^2-2y^2=1,\qquad x\equiv1\pmod4,\qquad y\equiv0\pmod4,\qquad x>r/99 .
+\]
+Indeed the next value of $x+2y$ is $41x+58y\le99x$.
+On group $i$ put
+\[
+ H_i=P_i^{\ell_i/4}-P_i^{3\ell_i/4},\quad
+ M_i=xI+yH_i,\qquad N_i=xI-yH_i .
+\]
+Since $P_i^{\ell_i}=-I$, one has $H_i^2=2I$, so $M_iN_i=I$.
+All three matrices commute with $P_i$.
+Take $f_i=M_i z_i$, extended by zero off the group. Within it,
+$(f_i)_j$ is $(z_i)_j$ times either $x$ or $x+2y$. Indeed on the
+constant vector the two powers of the unconjugated shift differ by
+two on the middle half and by zero on the outer quarters. Both
+endpoints of $f_i$ are $x$. The forcing column
+$g_i=U(0,0,f_i,0)^\top$ is integral of height at most $r$.
+
+Write $b,c$ for the first and last coordinate vectors of group $i$.
+We construct an integral row $s_i$ of height at most $r$ with action
+on any forcing $g_j$ given by
+\begin{equation}\label{ints}
+            s_i C^{-1}g_j=\tfrac12 (b+c)^\top N_i v_e
+                          =\frac{\mathbf 1_{i=j}}{Z_i} ,
+\end{equation}
+where $v_e$ in the middle expression is restricted to group $i$.
+Indeed the second equality follows by commuting $N_i$ past the
+inverse in \eqref{intsolve} to cancel $M_i$, then using \eqref{cycle}
+at parameter $a^2$.
+
+For the first equality put $u^\top=(b+c)^\top(N_i-I)/2$ on the
+group and zero elsewhere. It has even integer entries, supported
+on the six designated positions. Its endpoint entries have
+magnitude $(x-1)/2$ and the other nonzero entries have magnitude
+$y/2$. On the positions $y_e+v_e,y_e-v_e$ use the rows
+\[
+         (b^\top+r b^\top A+u^\top/2,\ -r b^\top A-u^\top/2).
+\]
+The row $b^\top A$ vanishes on the designated slice, so the entries
+have magnitude at most $r$. By \eqref{intsolve} the resulting value
+is $(b+u)^\top v_e$. On $y_o+v_o,y_o-v_o$ use twice the same row
+\[
+                  p_i^\top=\tfrac r2(A(b-c))^\top .
+\]
+The two columns of $A$ have the same zero set, so each entry is
+zero or $\pm r$. Their contribution is
+\[
+  2p_i^\top y_o=-2r^2D(b-c)^\top v_o
+       =\tfrac12(c-b)^\top(v_e-f_j)=\tfrac12(c-b)^\top v_e .
+\]
+Both endpoint values of $f_j$ agree. Adding the two contributions
+gives \eqref{ints}.
+
+\subsection{Recovering the radius at each step}
+The zero set $F_i$ of $p_i$ has size $w-D/2$ because the two
+columns of $A$ are orthogonal and share all zero positions.
+These sets are independent of the still free signs. For $i<k$,
+apply Lemma~\ref{signs} with $B=F_{i+1}$, test vectors the columns
+of $A$ at the $\ell_i-2$ non-endpoints of the group, and constraints
+all the columns at later groups. Each test vector has squared norm
+$D$, with at least $D/2$ on $B$. We may take $\lambda=1/2$ since
+$|B^c|=D/2$ and the entries have magnitude at most one. The number
+of constraints is at most $2\ell_i/R$. We obtain a ternary row
+$\rho_i$ on $F_{i+1}$ killing the later columns and satisfying
+\[
+        \sum_{j\text{ a non-endpoint in group }i}|\rho_i A e_j|
+                       \gg \ell_i\sqrt D .
+\]
+Choose the free signs of $z_i$ so that
+$|\rho_i A f_i|\gg r\ell_i\sqrt D$. This uses the lower bound on
+$x$, the freedom of the signs of $f_i$ off the endpoints, and a
+simultaneous reversal of those signs if necessary. Signs in the last
+group can be arbitrary off the fixed endpoints.
+
+Take row $i$ of the border to be $\eta_i s_i$, $\eta_i=\pm1$, with
+$r\rho_{i-1}$ added on both odd halves, putting $\rho_0=0$. This
+uses only zero positions of the original odd rows, so the height
+is still at most $r$. On forcing $g_i$, the addition in row $i+1$
+reads
+\[
+        2r\rho_i y_o=D^{-1}\rho_i A(f_i-v_e).
+\]
+The second term has magnitude at most
+$r\sqrt{w\ell_i/D}/(a^2-1)$ by \eqref{intsolve}.
+The magnitude of the sum is therefore $\gg r\ell_i/\sqrt D$
+uniformly in $r$. Later forcings vanish on this addition.
+Equations \eqref{border} and \eqref{ints} now give an integral
+matrix of determinant magnitude one. For a choice of the signs,
+\eqref{greedy} gives
+\[
+    |t_k|\ge\prod_i Z_i \prod_{i<k}\frac{c r\ell_i}{\sqrt D}
+           \ge (4r^2D)^{2w}(r\sqrt h)^{k-1} h^{-o(1)}
+           \ge U_r(n)n^{-o(1)}
+\]
+for an absolute $c>0$. The total loss in the logarithm is
+$O(k^2\log R+k+d)=o(\log h)$, since $4D=h-4d$ and \eqref{smallcost}
+holds. The exponent of $r$ is exactly $4w+k-1=n-1$. Changing one
+row sign if necessary makes the determinant positive.

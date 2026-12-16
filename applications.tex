@@ -1,0 +1,43 @@
+\section{Checks and scope}\label{sec:check}
+The proof gives an existence result. The accompanying computations
+use small polynomial matrices and finite searches for the rows in
+Lemma~\ref{signs}. They check the resulting matrix identities
+directly. They do not test how large $n$ must be in the asymptotic
+selection argument. In particular the finite group sizes below need
+not be those specified in \eqref{smallcost}.
+
+\begin{center}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Alphabet & Order & $d$ & Group sizes in slices & Determinant & Entry \\
+\midrule
+$\{0,1\}$     &139&2& $14,2,1$ & $-64$ & $(139,137)$\\
+$\{0,1\}$     &274&4& $14,3$   & $-16$ & $(274,273)$\\
+$[-1,1]\cap\Z$ &163&8& $3,1,1$ & $-1$ & $(163,161)$\\
+$[-41,41]\cap\Z$&163&8&$3,1,1$ & $-1$ & $(163,161)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four indicated inverse entries are specified as signed rational
+numbers in the accompanying files, using indices from one. In the
+last example the specified integer has 430 decimal digits. A
+separate verifier computes the determinant and the appropriate
+cofactor modulo distinct primes. Their product exceeds twice a
+bound for the magnitudes of both the proposed and the true values,
+which makes the checks exact. The verifier does not use the
+formulas for the cycles.
+
+\input{check-gates}
+\input{small-certificates}
+
+The width estimate of \cite{kol} is a preprint input. The matrices
+in Theorem~\ref{main} in the binary case generally have determinant
+magnitude larger than one. Obtaining the same bound with prescribed
+determinant one in that alphabet remains a separate question.
+
+\paragraph{Development note.}
+The proofs, computations and text were developed with AI assistance.
+The paper uses the cyclic construction in the companion note on
+binary determinants. The asymptotic bounds depend on the inputs
+described in Appendix A.

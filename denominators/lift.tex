@@ -1,0 +1,161 @@
+\section{A contiguous range with nonnegative weights}
+
+A homogeneous certificate of mass $m$ is a binary system $Bw=0$
+with one more column than rows and an integral solution $w$ such
+that $S(w)=m$, some $w_u=-1$, and the minor deleting column $u$
+has magnitude one. Thus the signed minor vector agrees with $w$
+up to sign. Complementing the columns with $w_j<0$ and appending
+the indicator row of those columns gives a square binary matrix $D$
+with
+\begin{equation}\label{eq:out}
+ |\det D|=m,\qquad D|w|=m\ones,\qquad |w_u|=1 .
+\end{equation}
+Indeed, subtract the indicator row from all other rows and change
+the signs of the complemented columns. The determinant formula is
+then cofactor expansion. Coordinates of $|w|$ may be zero.
+
+\begin{lemma}\label{lem:shift}
+Let $X$ be a binary unimodular matrix of order $h$. Let $a$ be
+a column of $X^{-1}$ and put $c=(a,-\ones^\top a)$, $S=S(c)$.
+With $k,p,v$ as in Proposition~\ref{prop:fixed}, there is an
+integer $1\le b=O(v)$ depending only on $h$ with the following
+property. For every $0\le r<S$ there is a homogeneous certificate
+of mass $bS+r+1$ with
+\[
+                      h+p+O(\log(2v))
+\]
+columns. It retains all coordinates of $c$.
+\end{lemma}
+\begin{proof}
+Delete from $X$ the row corresponding to $a$, append a zero column,
+then append the all-ones row. The resulting $h\times(h+1)$ matrix
+$B$ has kernel spanned by $c$. The deleted row with a zero appended
+gives a binary selector $\lambda$ with $\lambda^\top c=1$.
+Appending it to $B$ gives determinant $\pm1$. Thus the signed
+maximal minors agree with $c$ up to sign.
+
+Use the $G,U$ of Proposition~\ref{prop:fixed} for target $r$,
+and set $d=Uc$. Each $|d_i|\le S$ by balance. From the adjoint
+equations in Lemma~\ref{lem:grid} let $y$ be their integral solution
+and define
+\[
+           Y=y+sS\ge0,\quad L=G^\top s,\quad
+           l=\lceil\log(1+\max_i L_i)\rceil .
+\]
+The tracked equations below are homogeneous in the coordinates
+of the extended vector. Each stated value describes its evaluation
+on that vector.
+
+First append a variable equal to $-\lambda^\top c=-1$.
+Generate $l$ shifts $-2^jS$ for $0\le j<l$. Start with the sum $S$
+of the positive coordinates of $c$ and append its negative. To
+double a positive sum, take the negative of the last shift as a
+fresh variable and add it to the preceding positive sum. This
+uses at most $2l$ variables and contributes $(2^l-1)S$ to the
+negative mass. All these equations have new-variable coefficient
+one. For each $i=1,\dots,p-1$ use the equation
+\[
+           (Uc)_i+(G^\top Y)_i+
+           \sum_{j:\ \operatorname{bit}_j(L_i)=1}(-2^jS)=0
+\]
+in the $p-1$ new variables $Y$. These rows are binary and the block
+on $Y$ is unimodular. At $i=0$ use no shifts and append a final
+variable equal to $-(Uc)_0-(G^\top Y)_0=-r-L_0 S$.
+The negative mass is
+\[
+      S+1+(2^l-1)S+r+L_0S=bS+r+1,\qquad b=2^l+L_0.
+\]
+Deleting the distinguished $-1$ leaves a block triangular minor
+with the unimodular completion of $B$, the triangular shift block,
+the unit minor of $G^\top$ and a final unit pivot. This proves the
+claim.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+If a certificate in Lemma~\ref{lem:shift} and any certificate
+of mass $e\ge1$ are given, one obtains a certificate of mass
+$(b+e)S+r+1$ using only the combined columns.
+For any $e\ge1$ a certificate exists on $O(\log(1+e))$ columns.
+\end{lemma}
+\begin{proof}
+Take the two systems on disjoint variables and add one equation
+equating the sum of the original positive $c$-coordinates plus the
+second unit coordinate to zero. Thus the second solution is scaled
+by $S$. The unit minor at the first distinguished coordinate is
+preserved since the second system completed by its unit selector
+is unimodular.
+
+For the elementary construction start with the free coordinate $1$.
+Take $l=\lfloor\log(e+1)\rfloor$ and make negative powers
+$-1,-2,\dots,-2^{l-1}$ as in the preceding proof, including the
+last positive copy. If $e-(2^l-1)>0$ append the negative of the
+corresponding subset of those positive copies. Deleting the first
+negative coordinate leaves the initial unit pivot and all subsequent
+unit pivots.
+\end{proof}
+
+\subsection{From the inverse bound to bounds for every order}
+We state the full external input to this step. The accompanying
+manuscript \cite[Theorem 5.1]{inv} gives, for every sufficiently
+large $h$, a binary unimodular matrix of order $h$ with
+\begin{equation}\label{eq:input}
+   \log\|X^{-1}\|_{\max}\ge\Phi(h)-O(\Gamma(h)\log h),\qquad
+   \Gamma(h)=2^{C3^{\log^* h}}
+\end{equation}
+for an absolute constant $C$. Here $\log^*$ counts iterations down
+to at most two. In particular $\Gamma(h)=o(\log\log h)$, by
+\cite[Section 3]{inv}. The all-order estimate uses the polynomial
+packet theorem of Kolpakov \cite{kol}. The finite lemmas above
+are independent of this input.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $R=R(m)$ and choose $h=\lfloor R\rfloor-10$ for large $m$.
+Use an inverse column attaining \eqref{eq:input}. The standard
+binary determinant bound $H_j=(j+1)^{(j+1)/2}2^{-j}$ follows by
+bordering the sign matrix $\ones\ones^\top-2A$ with ones and
+using Hadamard's inequality. Hence
+\[
+   2^{\Phi(h)-O(\Gamma(h)\log h)}
+       \le S\le\|a\|_1\le h H_{h-1}=2h\,2^{\Phi(h)} .
+\]
+Since $\Phi'(x)=\tfrac12\log x+O(1)$, the chosen margin ensures
+$bS+1\le m$. Write $m-1=(b+e)S+r$, $0\le r<S$. Then
+\[
+                   \log(1+e)=O(\Gamma(R)\log R).
+\]
+First use Lemmas~\ref{lem:shift} and \ref{lem:scale}, with the
+elementary certificate for $e$ if positive. This gives an
+$O(R(m))$ bound for certificates for every $m$ after handling small
+$m$ by the elementary construction. Use this established bound
+one more time in place of the elementary certificate for $e$.
+Its cost is $o(\log R)$. Indeed the increasing function $R(x)$
+is $O(\log x/\log\log x)$ for large $x$. Evaluating this bound at
+$x=2^{C'\Gamma(R)\log R}$ gives $O(\Gamma(R)\log R/\log\log R)$.
+
+The total is therefore
+\[
+      h+p+O(\log(2v))+o(\log R)
+          =R+(\tfrac12+o(1))\log R .
+\]
+Here $k=\tfrac12\log h+O(\log\log h)$ and $p=k+O(\sqrt{k})$.
+Apply \eqref{eq:out}. Conversely every matrix with solution of
+least denominator $m$ has determinant divisible by $m$, so
+$m\le H_n=2^{1+\Phi(n+1)}$ forces $n\ge R(m)-O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+For a fixed large $n$, take
+$h=\lfloor n-\tfrac12\log n-10\sqrt{\log n}\rfloor$.
+Then $h+p\le n$ eventually, so Proposition~\ref{prop:fixed} permits
+identity padding. The resulting interval has
+\[
+ \log S\ge \Phi(h)-O(\Gamma(h)\log h)
+          \ge\Phi(n)-\big(\tfrac14+o(1)\big)(\log n)^2 .
+\]
+There are at most $2^{kn}$ matrices of order $n$ with at most $k$
+specified variable rows and all others fixed. To realize
+$2^{\Phi(n)-o(n\log n)}$ distinct determinants therefore requires
+$k\ge(\tfrac12-o(1))\log n$. This concerns the number of rows that
+vary. It gives no corresponding lower bound on the loss in the
+exponent of the interval.
+\end{proof}

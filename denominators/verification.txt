@@ -1,0 +1,18 @@
+Grid relations and adjoints checked on 165 samples through 1024 bits.
+130 targets from complete balanced intervals, unit minors verified
+219 adjacent-degree systems, 3504 nonnegative combinations and unit minors
+gap inequalities for counts 16 through 20000
+exact checks from elementary unit seeds 160
+open length 1 size 142 mass 66410607078738476176 cost 12
+order 161 bits 70 passed
+order 161 bits 70 passed
+order 189 bits 80 passed
+open length 2 size 178 mass 10565356454742065563440899890924833340996460832481068608120 cost 12
+order 197 bits 197 passed
+order 197 bits 197 passed
+order 225 bits 207 passed
+open length 4 size 252 mass 175394202022384668842363201918343481762472928476750450835425317823495055387106461894471101851911457052668628962970611748 cost 22
+order 274 bits 401 passed
+order 274 bits 401 passed
+order 302 bits 410 passed
+Verified order 211 target 1000000000000000000000000000000000000000000000000000000000007 primes 24 CRT bits 718

@@ -1,0 +1,64 @@
+\section{Integer threshold weights and margins}\label{sec:gates}
+A strict threshold gate $f$ on $\{-1,1\}^n$ is given by
+$f(x)=\sgn(v^\top x-t)$, with no ties. Let $w_p(n)$ be the
+maximum over such gates of the smallest $\norm v_p$ among
+their integral representations, including integral $t$.
+As in Alon and V\~u \cite{av}, the threshold is excluded from
+the norm, and $w(n)=w_\infty(n)$. Define $M(n)$ in the same
+way using real coefficients, Euclidean norm and unit functional
+margin $f(x)(v^\top x-t)\ge1$. For nonconstant gates this minimum
+is the reciprocal of the best geometric margin.
+
+\begin{theorem}\label{gates}
+Uniformly in $2\le p\le\infty$,
+\[
+ \log w_p(n),\quad \log M(n)
+          =\Phi(n)+\tfrac12\log n+o(\log n).
+\]
+For positive $a,b$ with $a+b$ sufficiently large,
+$w(a+b)>w(a)w(b)$.
+\end{theorem}
+\begin{proof}
+We prove
+\[
+ L_\pm(n+1)\le \min\{w_\infty(n),M(n)\},\qquad
+ \max\{M(n),w_2(n)\}\le(n+2)^{(n+1)/2}2^{-n}.
+\]
+Take a sign matrix $S$ attaining $L_\pm(n+1)$.
+Permute columns so a maximizing row $j$ of $S^{-1}$ is not
+last. Switch row signs to make the last column of $S$ constant
+$-1$. These operations preserve the indicated absolute sum.
+Write $b$ for row $j$ of the new inverse. Choose signs $p_i$
+so $b_i p_i=|b_i|$. A small perturbation of $S^{-1}p$ realizes
+these labels on the rows of $S$ and avoids ties on the entire cube.
+Every real unit-margin representation $z=(v,t)$ of this gate
+satisfies $p_i(Sz)_i\ge1$. Therefore
+$v_j=bSz\ge\sum_i|b_i|$. Every strict integral representation
+has unit margin as well.
+
+In the opposite direction scale any strict representation to
+unit margin. The constraint normals span $\RR^{n+1}$, so the
+nonempty polyhedron has a vertex. Take $n+1$ independent tight
+rows including the label signs to form the sign matrix $B$.
+The vertex solves $Bz=\ones$. Multiply $z$ by
+$|\det B|/2^n\ge1$ to get an integral representation, since every
+Cramer numerator is a sign determinant of order $n+1$. The sum
+of their squares is bounded by the Gram determinant of the rows
+of $(B\mid\ones)$ by Cauchy--Binet, hence by $(n+2)^{n+1}$.
+This proves the upper bound. Using just the maximum numerator
+gives $w(n)\le(n+1)^{(n+1)/2}2^{-n}$.
+Apply Section~\ref{sec:row} and the ordering of the norms.
+
+For the last assertion write $N=a+b$, $s=\min(a,b)$. The log
+of the ratio is at least
+\[
+ \tfrac12 s\log(N/s)-\tfrac12\log s-o(\log N)-O(1).
+\]
+Here we used $N\log N-a\log a-b\log b\ge s\log(N/s)$
+and $N/(N-s)\ge1$. The function $s\log(N/s)-\log s$
+is concave for $s\ge1$ and its minimum on $[1,N/2]$
+equals $\log N$ for large $N$, by evaluating the endpoints.
+The ratio thus even tends to infinity uniformly.
+\end{proof}
+The theorem addresses the large-arity case of the question in
+\cite[Section 4]{av}. It gives no explicit starting arity.

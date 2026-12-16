@@ -1,0 +1,18 @@
+
+We also check inverse rows in orders $178,179,194$, using
+group sizes $(10,1),(7,3,1),(1,2)$ and respective widths $4,4,16$.
+The determinants are $-16,64,16$. For each order the archive
+gives a gate on that many inputs. The last weight in the
+order-$194$ example is forced to be at least
+$2.1329\cdot10^{145}$ in every strict integral representation.
+This bound has a short certificate. For the supplied gate
+$(v,t)$, $\sum v_i-t$ is odd, so there is no tie anywhere.
+For the listed $195$ inputs $x_i$ the file supplies integers
+$b_i$ whose signs whenever nonzero agree with the gate labels,
+and an integer $q>0$ with
+\[
+         \sum_i b_i(x_i,-1)=q e_{194}.
+\]
+Any strict integer representation $(v',t')$ must satisfy
+$qv'_{194}\ge\sum_i|b_i|$. Verifying the identity and the labels
+requires only integer arithmetic on the listed inputs.
